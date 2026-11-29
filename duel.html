@@ -2,26 +2,25 @@
 <html lang="nl">
 
 <head>
+
   <meta charset="UTF-8">
 
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
-  <meta
-    name="theme-color"
-    content="#a9ddff"
-  >
+  <meta name="theme-color"
+        content="#a9ddff">
 
-  <meta
-    name="description"
-    content="Speel QuizBallon Duel tegen je vrienden!"
-  >
+  <meta name="description"
+        content="Speel QuizBallon Duel tegen je vrienden!">
 
   <title>QuizBallon Duel ⚔️🎈</title>
 
   <link rel="stylesheet" href="duel.css">
+
+  <link rel="stylesheet"
+        href="duel-suggesties.css?v=9.4.1">
+
 </head>
 
 <body>
@@ -29,6 +28,7 @@
   <!-- ACHTERGROND -->
 
   <div class="duel-background" aria-hidden="true">
+
     <div class="background-sun"></div>
 
     <div class="background-cloud cloud-a"></div>
@@ -41,12 +41,12 @@
     <span class="background-star star-a">✦</span>
     <span class="background-star star-b">✦</span>
     <span class="background-star star-c">✧</span>
+
   </div>
 
-
-  <!-- PAGINA -->
-
   <div class="duel-page">
+
+    <!-- HEADER -->
 
     <header class="duel-header">
 
@@ -63,9 +63,6 @@
       </a>
 
     </header>
-
-
-    <!-- TITEL -->
 
     <div class="duel-heading">
 
@@ -84,22 +81,18 @@
 
     </div>
 
+    <!-- VERBINDING -->
 
-    <!-- FIREBASE-VERBINDING -->
+    <div id="connection-status"
+         class="duel-notice"
+         role="status"
+         aria-live="polite">
 
-    <div
-      id="connection-status"
-      class="duel-notice"
-      role="status"
-      aria-live="polite"
-    >
       🔄 Verbinden met Firebase...
+
     </div>
 
-
-    <!-- =====================================
-         STARTLOBBY
-    ====================================== -->
+    <!-- STARTLOBBY -->
 
     <div id="lobby-start" class="duel-lobby">
 
@@ -143,7 +136,6 @@
 
       </section>
 
-
       <div class="lobby-actions">
 
         <!-- ROOM MAKEN -->
@@ -172,8 +164,7 @@
 
         </section>
 
-
-        <!-- DEELNEMEN -->
+        <!-- ROOM JOINEN -->
 
         <section class="duel-card">
 
@@ -214,22 +205,18 @@
 
     </div>
 
+    <!-- DUELROOM -->
 
-    <!-- =====================================
-         DUELROOM
-    ====================================== -->
-
-    <main
-      id="room-panel"
-      class="duel-room"
-      hidden
-    >
+    <main id="room-panel"
+          class="duel-room"
+          hidden>
 
       <!-- ROOMCODE -->
 
       <section class="room-topline">
 
         <div>
+
           <span class="topline-label">
             JOUW ROOMCODE
           </span>
@@ -237,6 +224,7 @@
           <strong id="room-code">
             ------
           </strong>
+
         </div>
 
         <button
@@ -249,19 +237,14 @@
 
       </section>
 
-
-      <!-- ===================================
-           SPELERS TEGENOVER ELKAAR
-      ==================================== -->
+      <!-- DUELARENA -->
 
       <section class="duel-arena">
 
         <!-- SPELER 1 -->
 
-        <article
-          id="host-card"
-          class="fighter fighter-red"
-        >
+        <article id="host-card"
+                 class="fighter fighter-red">
 
           <span class="fighter-label">
             🔴 SPELER 1
@@ -273,27 +256,25 @@
             aria-hidden="true"
           ></div>
 
-          <strong
-            id="host-name"
-            class="fighter-name"
-          >
+          <strong id="host-name"
+                  class="fighter-name">
             Wachten...
           </strong>
 
-          <div
-            id="host-hearts"
-            class="fighter-hearts"
-            aria-label="Levens"
-          >
+          <div id="host-hearts"
+               class="fighter-hearts"
+               aria-label="Levens">
             ❤️❤️
           </div>
 
           <div class="fighter-score">
+
             ⭐
-            <strong id="host-score">
-              0
-            </strong>
+
+            <strong id="host-score">0</strong>
+
             <span>punten</span>
+
           </div>
 
           <div class="life-progress-title">
@@ -301,35 +282,31 @@
           </div>
 
           <div
+            id="host-progress-track"
             class="life-progress-track"
             role="progressbar"
             aria-label="Voortgang extra leven speler 1"
             aria-valuemin="0"
             aria-valuemax="100"
             aria-valuenow="0"
-            id="host-progress-track"
           >
+
             <div
               id="host-progress-fill"
               class="life-progress-fill"
             ></div>
+
           </div>
 
-          <small
-            id="host-progress-label"
-            class="life-progress-label"
-          >
+          <small id="host-progress-label"
+                 class="life-progress-label">
             0%
           </small>
 
-          <small
-            id="host-status"
-            class="fighter-status"
-          >
+          <small id="host-status"
+                 class="fighter-status">
             Verbinden...
           </small>
-
-          <!-- HARTJESANIMATIES -->
 
           <div
             id="host-heart-effects"
@@ -339,8 +316,7 @@
 
         </article>
 
-
-        <!-- CENTRALE LUCHTBALLON -->
+        <!-- BALLON -->
 
         <div class="arena-center">
 
@@ -348,20 +324,22 @@
             VS
           </div>
 
-          <div
-            id="timer-balloon"
-            class="timer-balloon"
-            aria-hidden="true"
-          >
+          <div id="timer-balloon"
+               class="timer-balloon"
+               aria-hidden="true">
 
             <div class="timer-balloon-envelope">
+
               <span class="balloon-panel panel-left"></span>
+
               <span class="balloon-panel panel-mid"></span>
+
               <span class="balloon-panel panel-right"></span>
 
               <span class="balloon-qb">
                 QB
               </span>
+
             </div>
 
             <div class="balloon-strings">
@@ -371,12 +349,13 @@
 
             <div class="balloon-basket"></div>
 
-            <div
-              id="balloon-flame"
-              class="balloon-flame"
-            >
+            <div id="balloon-flame"
+                 class="balloon-flame">
+
               <span class="flame-outer"></span>
+
               <span class="flame-inner"></span>
+
             </div>
 
             <div class="balloon-burst">
@@ -391,13 +370,10 @@
 
         </div>
 
-
         <!-- SPELER 2 -->
 
-        <article
-          id="guest-card"
-          class="fighter fighter-blue"
-        >
+        <article id="guest-card"
+                 class="fighter fighter-blue">
 
           <span class="fighter-label">
             🔵 SPELER 2
@@ -409,27 +385,25 @@
             aria-hidden="true"
           ></div>
 
-          <strong
-            id="guest-name"
-            class="fighter-name"
-          >
+          <strong id="guest-name"
+                  class="fighter-name">
             Nog niemand
           </strong>
 
-          <div
-            id="guest-hearts"
-            class="fighter-hearts"
-            aria-label="Levens"
-          >
+          <div id="guest-hearts"
+               class="fighter-hearts"
+               aria-label="Levens">
             ❤️❤️
           </div>
 
           <div class="fighter-score">
+
             ⭐
-            <strong id="guest-score">
-              0
-            </strong>
+
+            <strong id="guest-score">0</strong>
+
             <span>punten</span>
+
           </div>
 
           <div class="life-progress-title">
@@ -437,31 +411,29 @@
           </div>
 
           <div
+            id="guest-progress-track"
             class="life-progress-track"
             role="progressbar"
             aria-label="Voortgang extra leven speler 2"
             aria-valuemin="0"
             aria-valuemax="100"
             aria-valuenow="0"
-            id="guest-progress-track"
           >
+
             <div
               id="guest-progress-fill"
               class="life-progress-fill"
             ></div>
+
           </div>
 
-          <small
-            id="guest-progress-label"
-            class="life-progress-label"
-          >
+          <small id="guest-progress-label"
+                 class="life-progress-label">
             0%
           </small>
 
-          <small
-            id="guest-status"
-            class="fighter-status"
-          >
+          <small id="guest-status"
+                 class="fighter-status">
             Wachten...
           </small>
 
@@ -475,20 +447,16 @@
 
       </section>
 
-
       <!-- ROOMSTATUS -->
 
-      <div
-        id="room-status"
-        class="duel-notice room-notice"
-        role="status"
-        aria-live="polite"
-      >
+      <div id="room-status"
+           class="duel-notice room-notice"
+           role="status"
+           aria-live="polite">
+
         Wachten op speler 2...
+
       </div>
-
-
-      <!-- STARTKNOP -->
 
       <button
         id="start-duel-button"
@@ -499,44 +467,30 @@
         ⚔️ START HET DUEL!
       </button>
 
+      <!-- SPEELSCHERM -->
 
-      <!-- ===================================
-           SPEELSCHERM
-      ==================================== -->
-
-      <section
-        id="game-section"
-        class="game-section"
-        hidden
-      >
+      <section id="game-section"
+               class="game-section"
+               hidden>
 
         <div class="question-header">
 
-          <div
-            id="round-display"
-            class="round-badge"
-          >
+          <div id="round-display"
+               class="round-badge">
             VRAAG 1
           </div>
 
-          <div
-            id="turn-timer"
-            class="timer-badge"
-          >
-            12
+          <div id="turn-timer"
+               class="timer-badge">
+            14
           </div>
 
         </div>
 
-
-        <!-- VRAAGKAART -->
-
         <section class="question-panel">
 
-          <div
-            id="question-category"
-            class="question-category"
-          >
+          <div id="question-category"
+               class="question-category">
             KENNISVRAAG
           </div>
 
@@ -551,29 +505,24 @@
 
         </section>
 
-
-        <!-- TWEE ANTWOORDVAKKEN -->
+        <!-- ANTWOORDVAKKEN -->
 
         <div class="answer-lanes">
 
-          <!-- LINKS: SPELER 1 -->
-
-          <section
-            id="host-answer-lane"
-            class="answer-lane lane-red"
-          >
+          <section id="host-answer-lane"
+                   class="answer-lane lane-red">
 
             <div class="answer-lane-header">
+
               <strong id="host-turn-label">
                 🔴 SPELER 1
               </strong>
 
-              <span
-                id="host-turn-status"
-                class="turn-status"
-              >
+              <span id="host-turn-status"
+                    class="turn-status">
                 Wachten...
               </span>
+
             </div>
 
             <div class="answer-input-shell">
@@ -597,25 +546,20 @@
 
           </section>
 
-
-          <!-- RECHTS: SPELER 2 -->
-
-          <section
-            id="guest-answer-lane"
-            class="answer-lane lane-blue"
-          >
+          <section id="guest-answer-lane"
+                   class="answer-lane lane-blue">
 
             <div class="answer-lane-header">
+
               <strong id="guest-turn-label">
                 🔵 SPELER 2
               </strong>
 
-              <span
-                id="guest-turn-status"
-                class="turn-status"
-              >
+              <span id="guest-turn-status"
+                    class="turn-status">
                 Wachten...
               </span>
+
             </div>
 
             <div class="answer-input-shell">
@@ -641,25 +585,17 @@
 
         </div>
 
+        <div id="turn-message"
+             class="turn-message"
+             role="status">
 
-        <!-- BEURTMELDING -->
-
-        <div
-          id="turn-message"
-          class="turn-message"
-          role="status"
-        >
           Wachten op de eerste beurt...
+
         </div>
 
-
-        <!-- VERSTUREN -->
-
-        <form
-          id="answer-form"
-          class="answer-submit-area"
-          autocomplete="off"
-        >
+        <form id="answer-form"
+              class="answer-submit-area"
+              autocomplete="off">
 
           <button
             id="answer-button"
@@ -672,7 +608,6 @@
 
         </form>
 
-
         <!-- FEEDBACK -->
 
         <p
@@ -681,50 +616,52 @@
           aria-live="polite"
         ></p>
 
-
-        <!-- GEBRUIKTE ANTWOORDEN -->
+        <!--
+          Het suggestievak wordt automatisch
+          door duel-suggesties.js toegevoegd.
+        -->
 
         <section class="used-panel">
 
           <div class="used-heading">
+
             <h3>📚 Al gegeven antwoorden</h3>
 
             <span>
+
               <strong id="used-count">0</strong>/12
+
             </span>
+
           </div>
 
-          <div
-            id="used-list"
-            class="used-list"
-          >
+          <div id="used-list"
+               class="used-list">
+
             Nog geen antwoorden.
+
           </div>
 
         </section>
 
+        <div id="last-event"
+             class="last-event">
 
-        <div
-          id="last-event"
-          class="last-event"
-        >
           Het duel is begonnen!
+
         </div>
 
       </section>
 
+      <!-- WINNAAR -->
 
-      <!-- ===================================
-           WINNAAR
-      ==================================== -->
+      <section id="winner-section"
+               class="winner-section"
+               hidden>
 
-      <section
-        id="winner-section"
-        class="winner-section"
-        hidden
-      >
-
-        <div class="winner-icon">🏆</div>
+        <div class="winner-icon">
+          🏆
+        </div>
 
         <h2 id="winner-title">
           WE HEBBEN EEN WINNAAR!
@@ -744,28 +681,19 @@
 
       </section>
 
-
       <p class="duel-footer-note">
+
         🎈 QuizBallon Duel ·
-        12 seconden per beurt ·
+        14 seconden per beurt ·
         250 punten voor een extra leven
+
       </p>
 
     </main>
 
   </div>
 
-
-  <!-- =====================================
-       QUIZBALLON DUEL V9.4
-
-       CENTRALE ANTWOORD-LOADER
-
-       Ondersteuning voor uitgebreide
-       antwoordbanken, synoniemen,
-       vraagafhankelijke puntentelling
-       en toekomstige categorieën.
-  ====================================== -->
+  <!-- VRAGENBANK INITIALISEREN -->
 
   <script>
     window.QUIZBALLON_EXPANDED_QUESTIONS = [];
@@ -773,17 +701,21 @@
 
   <!-- CENTRALE ANTWOORD-LOADER -->
 
-  <script src="antwoord-loader.js?v=9.4.0"></script>
+  <script src="antwoord-loader.js?v=9.4.1"></script>
 
   <!-- BESTAANDE VRAGENBANK -->
 
   <script src="vragen-uitbreiding.js"></script>
 
+  <!-- TYPEFOUTCORRECTIE -->
+
+  <script src="duel-suggesties.js?v=9.4.1"></script>
+
   <!-- MULTIPLAYER -->
 
   <script
     type="module"
-    src="duel.js"
+    src="duel.js?v=9.4.1"
   ></script>
 
 </body>
