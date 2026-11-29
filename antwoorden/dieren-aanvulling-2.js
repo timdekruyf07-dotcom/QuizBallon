@@ -38188,6 +38188,768 @@
   // ============================================================
   // EINDE LAATSTE DIERENAANVULLING V9.3
   // ============================================================
+   // ============================================================
+  // QUIZBALLON V9.4.2
+  // KWALITEITSCONTROLE ALGEMENE DIERNAMEN
+  // ============================================================
+
+  const algemeneDierenV942 = [
+
+    // 01 - Dieren die in het water leven
+
+    [1, `
+      Vis;Goudvis;Haai;Walvis;Dolfijn;
+      Kwal;Octopus;Inktvis;Zeester;
+      Krab;Kreeft;Garnaal;Mossel;
+      Oester;Zee-egel;Paling;Karper;
+      Snoek;Zalm;Tonijn;Haring
+    `],
+
+    // 02 - Dieren die kunnen vliegen
+
+    [2, `
+      Duif;Mus;Meeuw;Arend;Valk;
+      Uil;Kraai;Ekster;Merel;
+      Papegaai;Parkiet;Vleermuis;
+      Vlinder;Bij;Wesp;Hommel;
+      Vlieg;Mug;Libel
+    `],
+
+    // 03 - Dieren in een dierentuin
+
+    [3, `
+      Leeuw;Tijger;Olifant;Giraf;
+      Zebra;Gorilla;Chimpansee;
+      Orang-oetan;Aap;Neushoorn;
+      Nijlpaard;Pinguïn;Stokstaartje;
+      Kangoeroe;Koala;Panda;
+      Krokodil;Flamingo;Beer;
+      Slang;Schildpad;Struisvogel
+    `],
+
+    // 04 - Dieren met vier poten
+
+    [4, `
+      Hond;Kat;Paard;Koe;Schaap;
+      Geit;Varken;Ezel;Konijn;
+      Leeuw;Tijger;Olifant;Giraf;
+      Zebra;Neushoorn;Nijlpaard;
+      Beer;Wolf;Vos;Hert;Krokodil;
+      Schildpad;Hagedis;Kikker
+    `],
+
+    // 05 - Dieren in Afrika
+
+    [5, `
+      Leeuw;Olifant;Giraf;Zebra;
+      Neushoorn;Nijlpaard;
+      Jachtluipaard;Luipaard;
+      Hyena;Gnoe;Gazelle;
+      Antilope;Impala;Struisvogel;
+      Gorilla;Chimpansee;Baviaan;
+      Stokstaartje;Aardvarken;
+      Okapi;Krokodil;Fennek;
+      Wrattenzwijn;Afrikaanse buffel
+    `],
+
+    // 06 - Dieren in een bos
+
+    [6, `
+      Hert;Ree;Vos;Wolf;Eekhoorn;
+      Wild zwijn;Das;Uil;Beer;
+      Egel;Muis;Boommarter;
+      Specht;Merel;Roodborst;
+      Bosuil;Vleermuis
+    `],
+
+    // 07 - Dieren die eieren leggen
+
+    [7, `
+      Kip;Eend;Gans;Zwaan;
+      Schildpad;Krokodil;Slang;
+      Kikker;Hagedis;Pinguïn;
+      Struisvogel;Duif;Papegaai;
+      Parkiet;Vogelbekdier;
+      Vlinder;Mier;Bij;Wesp
+    `],
+
+    // 08 - Huisdieren
+
+    [8, `
+      Hond;Kat;Konijn;Cavia;
+      Hamster;Goudvis;Parkiet;
+      Papegaai;Fret;Gerbil;
+      Chinchilla;Rat;Muis;
+      Kanarie;Baardagaam;
+      Axolotl;Schildpad
+    `],
+
+    // 09 - Dieren groter dan een mens
+
+    [9, `
+      Olifant;Giraf;Walvis;
+      Neushoorn;Nijlpaard;
+      Kameel;Dromedaris;
+      Struisvogel;Blauwe vinvis;
+      Potvis;Orka;Walvishaai
+    `],
+
+    // 10 - Dieren kleiner dan een muis
+
+    [10, `
+      Mier;Vlieg;Mug;Bij;
+      Wesp;Vlo;Hoofdluis;
+      Bladluis;Teek;Mijt;
+      Fruitvlieg;Zilvervisje;
+      Pissebed;Lieveheersbeestje
+    `],
+
+    // 11 - Dieren in de zee
+
+    [11, `
+      Haai;Walvis;Dolfijn;Orka;
+      Kwal;Octopus;Inktvis;
+      Zeester;Krab;Kreeft;
+      Garnaal;Mossel;Oester;
+      Zee-egel;Zeehond;Walrus;
+      Zeepaardje;Zeeslang;
+      Zwaardvis;Maanvis;Narwal;
+      Zeekomkommer;Zeeanemoon
+    `],
+
+    // 12 - Dieren in de jungle
+
+    [12, `
+      Aap;Gorilla;Chimpansee;
+      Orang-oetan;Jaguar;Tijger;
+      Papegaai;Toekan;Slang;
+      Luiaard;Tapir;Miereneter;
+      Boa constrictor;Anaconda;
+      Gibbon;Bonobo
+    `],
+
+    // 13 - Dieren op een boerderij
+
+    [13, `
+      Koe;Varken;Schaap;Geit;
+      Paard;Kip;Haan;Eend;
+      Gans;Ezel;Pony;
+      Kalkoen;Konijn;Alpaca;
+      Lama;Hond;Kat
+    `],
+
+    // 14 - Dieren die kunnen zwemmen
+
+    [14, `
+      Vis;Dolfijn;Walvis;Haai;
+      Eend;Gans;Zwaan;Pinguïn;
+      Otter;Bever;Zeehond;
+      Walrus;Krokodil;Nijlpaard;
+      Hond;Olifant;IJsbeer;
+      Schildpad;Kikker
+    `],
+
+    // 15 - Dieren die insecten eten
+
+    [15, `
+      Miereneter;Aardvarken;
+      Kikker;Pad;Kameleon;
+      Gekko;Egel;Mol;
+      Zwaluw;Gierzwaluw;
+      Specht;Bidsprinkhaan;
+      Lieveheersbeestje
+    `],
+
+    // 16 - Dieren die planten eten
+
+    [16, `
+      Koe;Schaap;Geit;Paard;
+      Konijn;Haas;Giraf;Olifant;
+      Zebra;Neushoorn;Nijlpaard;
+      Kangoeroe;Koala;
+      Cavia;Panda;Gnoe;
+      Gazelle;Ezel;Lama
+    `],
+
+    // 17 - Dieren die andere dieren eten
+
+    [17, `
+      Leeuw;Tijger;Haai;Wolf;
+      Krokodil;Slang;Orka;
+      Jaguar;Luipaard;Jachtluipaard;
+      Uil;Arend;Valk;
+      Spin;Octopus;Vos;
+      Hyena;Schorpioen
+    `],
+
+    // 18 - Dieren met een staart
+
+    [18, `
+      Hond;Kat;Muis;Rat;
+      Paard;Koe;Leeuw;Tijger;
+      Aap;Kangoeroe;Giraf;
+      Zebra;Olifant;Vos;
+      Wolf;Eekhoorn;Krokodil;
+      Hagedis;Schaap;Geit
+    `],
+
+    // 19 - Dieren met hoorns
+
+    [19, `
+      Koe;Stier;Geit;Schaap;
+      Neushoorn;Buffel;Bizon;
+      Wisent;Jak;Gnoe;Impala;
+      Gems;Steenbok;Muskusos;
+      Grote koedoe;Oryx
+    `],
+
+    // 20 - Dieren met een vacht
+
+    [20, `
+      Hond;Kat;Beer;Konijn;
+      Schaap;Vos;Wolf;Muis;
+      Rat;Hamster;Cavia;
+      Eekhoorn;Paard;Leeuw;
+      Tijger;Gorilla;Chimpansee;
+      Panda;Koala
+    `],
+
+    // 21 - Dieren met schubben
+
+    [21, `
+      Vis;Slang;Krokodil;
+      Hagedis;Schubdier;
+      Karper;Zalm;Snoek;
+      Goudvis;Tonijn;
+      Leguaan;Gekko;
+      Kameleon;Python
+    `],
+
+    // 22 - Dieren met veren
+
+    [22, `
+      Vogel;Kip;Haan;Eend;
+      Gans;Zwaan;Duif;
+      Papegaai;Parkiet;Pinguïn;
+      Pauw;Struisvogel;
+      Uil;Arend;Valk;
+      Merel;Mus;Flamingo
+    `],
+
+    // 23 - Dieren in Australië
+
+    [23, `
+      Kangoeroe;Koala;Wombat;
+      Emoe;Vogelbekdier;
+      Wallaby;Quokka;
+      Mierenegel;Dingo;
+      Tasmaanse duivel;
+      Kasuaris;Kookaburra;
+      Grasparkiet;Valkparkiet
+    `],
+
+    // 24 - Dieren in koude gebieden
+
+    [24, `
+      IJsbeer;Pinguïn;Poolvos;
+      Rendier;Walrus;Zeehond;
+      Poolhaas;Sneeuwhaas;
+      Sneeuwuil;Muskusos;
+      Narwal;Beloega;
+      Groenlandse walvis;
+      Sneeuwluipaard
+    `],
+
+    // 25 - Dieren in de woestijn
+
+    [25, `
+      Kameel;Dromedaris;
+      Schorpioen;Fennek;Slang;
+      Zandkat;Woestijnvaraan;
+      Addax;Arabische oryx;
+      Woestijnegel;
+      Woestijnschildpad;
+      Hoornadder;Zijwinder
+    `],
+
+    // 26 - Dieren in Nederland
+
+    [26, `
+      Vos;Ree;Hert;Egel;Mol;
+      Merel;Huismus;Eekhoorn;
+      Das;Bever;Otter;Wolf;
+      Wild zwijn;Haas;
+      Konijn;Koolmees;
+      Pimpelmees;Roodborst;
+      Ekster;Kraai;Spreeuw;
+      Reiger;Kikker;Pad
+    `],
+
+    // 27 - Dieren die je 's nachts tegenkomt
+
+    [27, `
+      Uil;Vleermuis;Egel;
+      Das;Vos;Nachtvlinder;
+      Kerkuil;Bosuil;
+      Ransuil;Oehoe;
+      Aardvarken;Fossa;
+      Ocelot;Boommarter;
+      Steenmarter;Bunzing
+    `],
+
+    // 28 - Dieren met een winterslaap
+
+    [28, `
+      Egel;Marmot;Vleermuis;
+      Alpenmarmot;Hazelmuis;
+      Eikelmuis;Zevenslaper;
+      Europese hamster;
+      Europese grondeekhoorn;
+      Watervleermuis
+    `],
+
+    // 29 - Snelle dieren
+
+    [29, `
+      Jachtluipaard;Paard;
+      Leeuw;Slechtvalk;
+      Struisvogel;Gaffelbok;
+      Springbok;Impala;
+      Haas;Zwaardvis;
+      Zeilvis;Marlijn;
+      Gierzwaluw
+    `],
+
+    // 30 - Langzame dieren
+
+    [30, `
+      Luiaard;Slak;Naaktslak;
+      Schildpad;Landschildpad;
+      Zeester;Zeekomkommer;
+      Reuzenschildpad
+    `],
+
+    // 31 - Dieren die in bomen leven
+
+    [31, `
+      Aap;Eekhoorn;Koala;
+      Luiaard;Orang-oetan;
+      Gibbon;Brulaap;
+      Slingeraap;Boommarter;
+      Boomkikker;Boompython
+    `],
+
+    // 32 - Dieren onder de grond
+
+    [32, `
+      Mol;Regenworm;Mier;
+      Konijn;Das;Aardvarken;
+      Naakte molrat;
+      stokstaartje;Grondeekhoorn;
+      Hamster;Woelmuis
+    `],
+
+    // 33 - Dieren met een schild
+
+    [33, `
+      Schildpad;Gordeldier;
+      Landschildpad;
+      Waterschildpad;
+      Zeeschildpad;
+      Krab;Kreeft;
+      Degenkrab;Pissebed
+    `],
+
+    // 34 - Dieren die kunnen springen
+
+    [34, `
+      Kangoeroe;Kikker;
+      Konijn;Haas;
+      Sprinkhaan;Vlo;
+      Kat;Geit;Paard;
+      Wallaby;Springmuis;
+      Springhaas;Springspin
+    `],
+
+    // 35 - Dieren die kunnen klimmen
+
+    [35, `
+      Aap;Kat;Eekhoorn;
+      Koala;Geit;
+      Orang-oetan;Gibbon;
+      Luiaard;Luipaard;
+      Beer;Gekko;
+      Kameleon;Boomkikker
+    `],
+
+    // 36 - Dieren met een lange nek
+
+    [36, `
+      Giraf;Struisvogel;
+      Zwaan;Flamingo;
+      Kameel;Dromedaris;
+      Lama;Alpaca;
+      Reiger;Ooievaar;
+      Kraanvogel;Brachiosaurus;
+      Diplodocus
+    `],
+
+    // 37 - Dieren in een rivier
+
+    [37, `
+      Vis;Otter;Bever;
+      Krokodil;Nijlpaard;
+      Paling;Zalm;Snoek;
+      Baars;Meerval;
+      Karper;Forel
+    `],
+
+    // 38 - Dieren in een meer
+
+    [38, `
+      Vis;Karper;Snoek;
+      Baars;Kikker;Eend;
+      Zwaan;Meerkoet;
+      Fuut;Meerval;
+      Paling;Brasem;
+      Waterschildpad
+    `],
+
+    // 39 - Dieren op het strand
+
+    [39, `
+      Krab;Meeuw;Kwal;
+      Zeehond;Zeester;
+      Mossel;Oester;
+      Strandkrab;Zandworm;
+      Heremietkreeft;
+      Scholekster;Strandloper
+    `],
+
+    // 40 - Dieren die in groepen leven
+
+    [40, `
+      Wolf;Leeuw;Olifant;
+      Mier;Bij;Dolfijn;
+      Zebra;Gnoe;Gorilla;
+      Chimpansee;Stokstaartje;
+      Pinguïn;Flamingo;
+      Schaap;Gans
+    `],
+
+    // 41 - Dieren die nesten bouwen
+
+    [41, `
+      Duif;Mus;Ooievaar;
+      Mier;Wesp;Kraai;
+      Ekster;Merel;Roodborst;
+      Zwaluw;Gans;Zwaan;
+      Reiger;Bever;
+      Eekhoorn;Honingbij
+    `],
+
+    // 42 - Dieren die van kleur veranderen
+
+    [42, `
+      Kameleon;Octopus;
+      Zeekat;Inktvis;
+      Panterkameleon;
+      Jemenkameleon;
+      Groene anolis;
+      Baardagaam;
+      Gewone octopus
+    `],
+
+    // 43 - Uitgestorven dieren
+
+    [43, `
+      Dodo;Mammoet;
+      Tyrannosaurus rex;
+      Triceratops;Stegosaurus;
+      Megalodon;Velociraptor;
+      Brachiosaurus;
+      Diplodocus;Spinosaurus;
+      Quagga;Oeros;
+      Tasmaanse tijger;
+      Reuzenalk;Trekduif
+    `],
+
+    // 44 - Dieren die heel oud worden
+
+    [44, `
+      Schildpad;Olifant;
+      Groenlandse haai;
+      Groenlandse walvis;
+      Reuzenschildpad;
+      Noordkromp;
+      Brughagedis;
+      Orka;Blauwe vinvis;
+      Europese steur
+    `],
+
+    // 45 - Giftige dieren
+
+    [45, `
+      Cobra;Schorpioen;
+      Zwarte mamba;
+      Ratelslang;Pofadder;
+      Boomslang;Steenvis;
+      Koraalduivel;
+      Blauwringoctopus;
+      Dooskwal;
+      Gouden gifkikker;
+      Gilamonster
+    `],
+
+    // 46 - Dieren die mensen voor voedsel houden
+
+    [46, `
+      Koe;Varken;Kip;
+      Schaap;Geit;Eend;
+      Gans;Kalkoen;
+      Konijn;Kwartel;
+      Zalm;Tilapia;
+      Karper;Forel
+    `],
+
+    // 47 - Dieren met opvallende kleuren
+
+    [47, `
+      Pauw;Papegaai;Flamingo;
+      Vlinder;Kameleon;
+      Ara;Toekan;IJsvogel;
+      Goudfazant;Clownvis;
+      Blauwe doktersvis;
+      Mandarijnvis;
+      Roodoogboomkikker;
+      Regenbooglori
+    `],
+
+    // 48 - Dieren met strepen
+
+    [48, `
+      Zebra;Tijger;
+      Clownvis;Okapi;
+      Gestreepte hyena;
+      Aardwolf;Bongo;
+      Zebravis;Zebramurene;
+      Koraalduivel;
+      Gestreept stinkdier
+    `],
+
+    // 49 - Dieren met stippen of vlekken
+
+    [49, `
+      Jachtluipaard;Luipaard;
+      Jaguar;Dalmatiër;
+      Lieveheersbeestje;
+      Ocelot;Serval;
+      Gevlekte hyena;
+      Sneeuwluipaard;
+      Luipaardgekko;
+      Walvishaai;
+      Parelhoen
+    `],
+
+    // 50 - Dieren in natuurdocumentaires
+
+    [50, `
+      Leeuw;Olifant;Giraf;
+      Zebra;Tijger;Haai;
+      Aap;Gorilla;
+      Chimpansee;Neushoorn;
+      Nijlpaard;Pinguïn;
+      IJsbeer;Walvis;
+      Dolfijn;Wolf;
+      Krokodil;Jachtluipaard;
+      Luipaard;Orka;
+      Kangoeroe;Koala
+    `]
+
+  ];
+
+  // ============================================================
+  // ALGEMENE DIERNAMEN CONTROLEREN EN KOPPELEN
+  // ============================================================
+
+  const algemeneDierenTestsV942 = [];
+
+  const algemeneDierenRapportV942 = {
+
+    gecontroleerd: 0,
+
+    bestaandeAntwoorden: 0,
+
+    nieuweKoppelingen: 0,
+
+    nieuweRecords: 0
+
+  };
+
+  for (
+    const [vraagnummer, tekst]
+    of algemeneDierenV942
+  ) {
+
+    const namen = [
+
+      ...new Set(
+
+        tekst
+          .split(";")
+          .map(naam => naam.trim())
+          .filter(Boolean)
+
+      )
+
+    ];
+
+    for (const naam of namen) {
+
+      algemeneDierenRapportV942
+        .gecontroleerd++;
+
+      // Dit antwoord moet voortaan verplicht
+      // door de automatische controles komen.
+
+      algemeneDierenTestsV942.push([
+
+        vraagnummer,
+
+        naam,
+
+        true
+
+      ]);
+
+      const sleutel = normaal(naam);
+
+      // Zoek eerst een record met exact
+      // dezelfde officiële hoofdnaam.
+
+      let record = dieren.get(sleutel);
+
+      if (record) {
+
+        if (record.vragen.has(vraagnummer)) {
+
+          algemeneDierenRapportV942
+            .bestaandeAntwoorden++;
+
+          continue;
+
+        }
+
+        voegKoppelingToe(
+
+          record,
+
+          vraagnummer,
+
+          25
+
+        );
+
+        algemeneDierenRapportV942
+          .nieuweKoppelingen++;
+
+        continue;
+
+      }
+
+      // Controleer of de algemene naam al als
+      // geldig synoniem bij deze vraag bestaat.
+
+      const bestaandeRecords = zoekAlle(naam);
+
+      const reedsGeldig = bestaandeRecords.some(
+
+        kandidaat => kandidaat.vragen.has(vraagnummer)
+
+      );
+
+      if (reedsGeldig) {
+
+        algemeneDierenRapportV942
+          .bestaandeAntwoorden++;
+
+        continue;
+
+      }
+
+      // Maak zo nodig een afzonderlijk algemeen record.
+      // Een algemene diernaam mag niet willekeurig
+      // aan één specifieke soort worden gekoppeld.
+
+      record = {
+
+        naam,
+
+        aliases: new Set(),
+
+        vragen: new Map()
+
+      };
+
+      dieren.set(
+
+        sleutel,
+
+        record
+
+      );
+
+      indexeer(
+
+        naam,
+
+        record
+
+      );
+
+      nieuweDieren++;
+
+      voegKoppelingToe(
+
+        record,
+
+        vraagnummer,
+
+        25
+
+      );
+
+      algemeneDierenRapportV942
+        .nieuweRecords++;
+
+      algemeneDierenRapportV942
+        .nieuweKoppelingen++;
+
+    }
+
+  }
+
+  // ============================================================
+  // RAPPORTAGE V9.4.2
+  // ============================================================
+
+  console.group(
+
+    "QuizBallon V9.4.2 - Algemene diernamen"
+
+  );
+
+  console.table(
+
+    algemeneDierenRapportV942
+
+  );
+
+  console.groupEnd();
+
+  // ============================================================
+  // EINDE KWALITEITSCONTROLE V9.4.2
+  // ============================================================
   const eindStartV92 = Date.now();
 
   const vorigeCategorieV92 =
@@ -40919,6 +41681,74 @@
   // DUBBELE TESTS OPSCHONEN
   // ============================================================
 
+    // ============================================================
+  // V9.4.2 - VERPLICHTE TESTS ALGEMENE DIERNAMEN
+  // ============================================================
+
+  eindVoegTestsToeV92(
+
+    algemeneDierenTestsV942,
+
+    "V9.4.2 - Algemene diernamen"
+
+  );
+
+  // Aanvullende negatieve controles.
+  // Een uitbreiding mag geen duidelijk onjuiste
+  // antwoorden introduceren.
+
+  eindVoegTestsToeV92([
+
+    [1, "Leeuw", false],
+
+    [2, "Olifant", false],
+    [2, "Struisvogel", false],
+    [2, "Pinguïn", false],
+
+    [5, "IJsbeer", false],
+    [5, "Koala", false],
+    [5, "Wombat", false],
+
+    [7, "Olifant", false],
+
+    [9, "Mier", false],
+
+    [10, "Olifant", false],
+
+    [11, "Giraf", false],
+    [11, "Leeuw", false],
+
+    [19, "Hond", false],
+
+    [22, "Vleermuis", false],
+
+    [23, "IJsbeer", false],
+
+    [25, "Pinguïn", false],
+
+    [36, "Mier", false],
+
+    [42, "Olifant", false],
+
+    [43, "Hond", false],
+
+    [45, "Koningspython", false],
+
+    [48, "IJsbeer", false],
+
+    [49, "IJsbeer", false]
+
+  ], "V9.4.2 - Negatieve kwaliteitscontroles");
+
+  console.info(
+
+    "V9.4.2 - " +
+
+    algemeneDierenTestsV942.length +
+
+    " algemene antwoordtests toegevoegd."
+
+  );
   const eindUniekeTestsV92 = new Map();
 
   const eindTestVerwachtingenV92 =
