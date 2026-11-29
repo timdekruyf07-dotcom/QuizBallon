@@ -8704,7 +8704,7 @@
   // ============================================================
 
   zeeschelpdieren(`
-    Gewone mossel=Mytilus edulis=Mossel;
+    Gewone mossel=Mytilus edulis;
     Mediterrane mossel=Mytilus galloprovincialis;
     Japanse oester=Magallana gigas=Crassostrea gigas;
     Platte oester=Ostrea edulis;
