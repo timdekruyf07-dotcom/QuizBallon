@@ -1,0 +1,2212 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
+  <title>QuizBallon - Duel Testcentrum</title>
+
+  <link rel="stylesheet"
+        href="duel-suggesties.css?v=9.4.1">
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --blue: #387de0;
+      --dark: #18395f;
+      --light: #edf6ff;
+      --border: #d7e5f4;
+      --green: #17854c;
+      --red: #c74040;
+    }
+
+    body {
+      margin: 0;
+      padding: 25px 16px 70px;
+      background: var(--light);
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--dark);
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .version {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 30px;
+      background: #dbeaff;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 5vw, 48px);
+      margin: 12px 0;
+    }
+
+    h2 {
+      margin-top: 0;
+    }
+
+    .subtitle {
+      line-height: 1.7;
+      color: #647d9a;
+      margin-bottom: 25px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 25px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 20px #2547700b;
+    }
+
+    label {
+      display: block;
+      font-weight: 800;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    select,
+    input {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      border: 2px solid var(--border);
+      background: #fbfdff;
+      border-radius: 12px;
+      font-family: inherit;
+      color: var(--dark);
+      font-size: 16px;
+      outline: none;
+    }
+
+    select:focus,
+    input:focus {
+      border-color: var(--blue);
+    }
+
+    button,
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 12px;
+      background: var(--blue);
+      color: white;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 14px 20px;
+      text-decoration: none;
+      cursor: pointer;
+      min-height: 44px;
+      font-family: inherit;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .button-light {
+      background: #e6effc;
+      color: #295c9d;
+    }
+
+    .button-danger {
+      background: #fce8e8;
+      color: #ad3636;
+    }
+
+    .row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .row input {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(
+        auto-fit,
+        minmax(140px, 1fr)
+      );
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .stat {
+      background: #f3f8ff;
+      padding: 18px;
+      border-radius: 15px;
+      border: 1px solid var(--border);
+    }
+
+    .stat span {
+      display: block;
+      color: #70849d;
+      font-weight: 700;
+      font-size: 12px;
+      margin-bottom: 7px;
+    }
+
+    .stat strong {
+      font-size: 24px;
+    }
+
+    .question {
+      font-size: clamp(20px, 4vw, 30px);
+      font-weight: 900;
+      line-height: 1.35;
+      margin: 20px 0;
+    }
+
+    .category {
+      display: inline-block;
+      background: #e4efff;
+      padding: 7px 13px;
+      border-radius: 30px;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .feedback {
+      margin: 15px 0;
+      padding: 15px;
+      border-radius: 12px;
+      background: #f2f6fb;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    .feedback.good {
+      background: #e1f7e8;
+      color: var(--green);
+    }
+
+    .feedback.bad {
+      background: #fce6e6;
+      color: var(--red);
+    }
+
+    .feedback.suggestion {
+      background: #fff4d3;
+      color: #876316;
+    }
+
+    .feedback.rocket {
+      background: #eee3ff;
+      color: #7545b5;
+    }
+
+    .used-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 15px 0;
+    }
+
+    .used-answer {
+      padding: 9px 13px;
+      background: #e2f5e8;
+      color: var(--green);
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .empty {
+      color: #7890ab;
+      font-size: 14px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      max-height: 500px;
+      overflow-y: auto;
+      margin-top: 15px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid #e8eef5;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f2f7ff;
+      position: sticky;
+      top: 0;
+    }
+
+    .points {
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    .rocket-points {
+      color: #8246c5;
+      font-weight: 900;
+    }
+
+    .small {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #7288a2;
+    }
+
+    .timer {
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--blue);
+    }
+
+    .timer.urgent {
+      color: var(--red);
+    }
+
+    .status {
+      padding: 14px;
+      border-radius: 12px;
+      background: #e1f0ff;
+      margin: 15px 0;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .status.error {
+      background: #fce1e1;
+      color: var(--red);
+    }
+
+    .status.success {
+      background: #e2f6e8;
+      color: var(--green);
+    }
+
+    pre {
+      padding: 15px;
+      border-radius: 12px;
+      background: #eef4fa;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-size: 13px;
+    }
+
+    .test-result {
+      margin: 8px 0;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #f0f5fc;
+      font-size: 14px;
+    }
+
+    .test-result.passed {
+      background: #e3f6e9;
+      color: var(--green);
+    }
+
+    .test-result.failed {
+      background: #fce5e5;
+      color: var(--red);
+    }
+
+    @media (max-width: 600px) {
+
+      .card {
+        padding: 17px;
+      }
+
+      .header {
+        justify-content: center;
+      }
+
+      .row button {
+        flex: 1;
+      }
+
+      th,
+      td {
+        padding: 9px;
+        font-size: 12px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <main class="container">
+
+    <header class="header">
+
+      <div class="logo">
+        🎈 QuizBallon
+      </div>
+
+      <span class="version">
+        TESTCENTRUM V9.4.1
+      </span>
+
+      <div class="row">
+
+        <a href="index.html"
+           class="button button-light">
+          Homepage
+        </a>
+
+        <a href="duel.html"
+           class="button">
+          ⚔️ Duel
+        </a>
+
+      </div>
+
+    </header>
+
+    <h1>Antwoord Testcentrum</h1>
+
+    <p class="subtitle">
+      Test rechtstreeks de centrale antwoordbanken,
+      puntentelling, synoniemen en typefoutcorrectie.
+      Deze pagina verandert geen echte multiplayerrooms
+      en schrijft geen resultaten naar Firebase.
+    </p>
+
+    <!-- VRAAG SELECTEREN -->
+
+    <section class="card">
+
+      <h2>📚 Selecteer een vraag</h2>
+
+      <label for="category-select">
+        CATEGORIE
+      </label>
+
+      <select id="category-select"></select>
+
+      <br>
+
+      <label for="question-select">
+        VRAAG
+      </label>
+
+      <select id="question-select" disabled></select>
+
+      <div id="load-status" class="status">
+        Antwoordbanken voorbereiden...
+      </div>
+
+      <div class="stats">
+
+        <div class="stat">
+
+          <span>ANTWOORDEN</span>
+
+          <strong id="answer-count">0</strong>
+
+        </div>
+
+        <div class="stat">
+
+          <span>RAKETTEN</span>
+
+          <strong id="rocket-count">0</strong>
+
+        </div>
+
+        <div class="stat">
+
+          <span>SYNONIEMEN</span>
+
+          <strong id="alias-count">0</strong>
+
+        </div>
+
+        <div class="stat">
+
+          <span>LAADTIJD</span>
+
+          <strong id="load-time">—</strong>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ANTWOORD TESTEN -->
+
+    <section class="card">
+
+      <div class="row"
+           style="justify-content:space-between">
+
+        <span id="question-category"
+              class="category">
+          DIEREN
+        </span>
+
+        <span id="timer-display" class="timer">
+          ∞
+        </span>
+
+      </div>
+
+      <div id="question-text" class="question">
+        Selecteer eerst een vraag.
+      </div>
+
+      <form id="test-form" autocomplete="off">
+
+        <div class="row">
+
+          <input
+            id="answer-input"
+            type="text"
+            placeholder="Typ hier je antwoord..."
+            autocomplete="off"
+            spellcheck="false"
+            maxlength="100"
+            disabled
+          >
+
+          <button id="submit-button"
+                  type="submit"
+                  disabled>
+
+            CONTROLEREN
+
+          </button>
+
+        </div>
+
+      </form>
+
+      <div id="feedback"
+           class="feedback"
+           aria-live="polite">
+
+        Kies een vraag om te beginnen.
+
+      </div>
+
+      <!-- TYPEFOUTSUGGESTIES -->
+
+      <div id="suggestion-box"
+           class="duel-suggestion-box"
+           hidden>
+
+        <div class="duel-suggestion-title">
+          💡 Bedoel je misschien:
+        </div>
+
+        <div id="suggestion-list"
+             class="duel-suggestion-list">
+        </div>
+
+      </div>
+
+      <div class="row">
+
+        <button
+          id="start-timer"
+          class="button-light"
+          type="button"
+        >
+          ⏱️ Start 14 seconden
+        </button>
+
+        <button
+          id="stop-timer"
+          class="button-light"
+          type="button"
+        >
+          Stop timer
+        </button>
+
+        <button
+          id="reset-test"
+          class="button-danger"
+          type="button"
+        >
+          Reset test
+        </button>
+
+      </div>
+
+      <div class="stats">
+
+        <div class="stat">
+
+          <span>TOTALE PUNTEN</span>
+
+          <strong id="total-score">0</strong>
+
+        </div>
+
+        <div class="stat">
+
+          <span>GOEDE ANTWOORDEN</span>
+
+          <strong id="correct-count">0</strong>
+
+        </div>
+
+        <div class="stat">
+
+          <span>FOUTE ANTWOORDEN</span>
+
+          <strong id="incorrect-count">0</strong>
+
+        </div>
+
+        <div class="stat">
+
+          <span>BEVESTIGDE SUGGESTIES</span>
+
+          <strong id="suggestion-count">0</strong>
+
+        </div>
+
+      </div>
+
+      <h3>Gebruikte antwoorden</h3>
+
+      <div id="used-list" class="used-list">
+
+        <span class="empty">
+          Nog geen antwoorden.
+        </span>
+
+      </div>
+
+    </section>
+
+    <!-- SNELTESTS -->
+
+    <section class="card">
+
+      <h2>🧪 Automatische controles</h2>
+
+      <p class="small">
+        Controleer de typefoutcorrectie en de inhoud
+        van de geselecteerde antwoordbank.
+      </p>
+
+      <div class="row">
+
+        <button
+          id="run-typo-tests"
+          type="button"
+        >
+          Test typefouten
+        </button>
+
+        <button
+          id="run-bank-tests"
+          class="button-light"
+          type="button"
+        >
+          Controleer antwoordbank
+        </button>
+
+        <button
+          id="run-score-tests"
+          class="button-light"
+          type="button"
+        >
+          Test zeedierenpunten
+        </button>
+
+      </div>
+
+      <div id="test-results"></div>
+
+    </section>
+
+    <!-- ANTWOORDEN BEKIJKEN -->
+
+    <section class="card">
+
+      <h2>🔎 Zoek in de antwoordbank</h2>
+
+      <p class="small">
+        Zoek een specifiek dier, synoniem
+        of wetenschappelijke naam en controleer
+        de opgeslagen punten.
+      </p>
+
+      <div class="row">
+
+        <input
+          id="search-input"
+          placeholder="Bijvoorbeeld: Zeeslang"
+          autocomplete="off"
+        >
+
+        <button
+          id="search-button"
+          type="button"
+        >
+          Zoeken
+        </button>
+
+      </div>
+
+      <br>
+
+      <label for="score-filter">
+        FILTER OP PUNTEN
+      </label>
+
+      <select id="score-filter">
+
+        <option value="all">
+          Alle antwoorden
+        </option>
+
+        <option value="10-29">
+          10–29 punten
+        </option>
+
+        <option value="30-49">
+          30–49 punten
+        </option>
+
+        <option value="50-69">
+          50–69 punten
+        </option>
+
+        <option value="70-89">
+          70–89 punten
+        </option>
+
+        <option value="90-99">
+          90–99 punten
+        </option>
+
+        <option value="100-100">
+          🚀 Raketantwoorden
+        </option>
+
+      </select>
+
+      <p id="search-count" class="small">
+        Nog geen antwoordbank geladen.
+      </p>
+
+      <div class="table-wrap">
+
+        <table>
+
+          <thead>
+
+            <tr>
+
+              <th>Antwoord</th>
+              <th>Synoniemen</th>
+              <th>Punten</th>
+
+            </tr>
+
+          </thead>
+
+          <tbody id="answer-table"></tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+    <!-- DEBUG -->
+
+    <section class="card">
+
+      <h2>⚙️ Technische informatie</h2>
+
+      <pre id="debug-info">
+Nog geen gegevens beschikbaar.
+      </pre>
+
+    </section>
+
+  </main>
+
+  <!-- CENTRALE LOADER -->
+
+  <script src="antwoord-loader.js?v=9.4.1"></script>
+
+  <script>
+
+    (function () {
+
+      "use strict";
+
+      const LOADER =
+        window.QUIZBALLON_ANTWOORD_LOADER;
+
+      const $ = id =>
+        document.getElementById(id);
+
+      const manifests = new Map();
+
+      let activeBank = null;
+
+      let loadToken = 0;
+
+      let usedKeys = new Set();
+
+      let usedAnswers = [];
+
+      let totalScore = 0;
+
+      let correctCount = 0;
+
+      let incorrectCount = 0;
+
+      let confirmedCount = 0;
+
+      let deadline = null;
+
+      let timerExpired = false;
+
+      let activeSuggestions = [];
+
+      /* ================================================
+         MELDINGEN
+      ================================================ */
+
+      function status(message, type = "") {
+
+        $("load-status").textContent =
+          message;
+
+        $("load-status").className =
+          "status " + type;
+
+      }
+
+      function feedback(message, type = "") {
+
+        $("feedback").textContent =
+          message;
+
+        $("feedback").className =
+          "feedback " + type;
+
+      }
+
+      /* ================================================
+         SYNONIEMEN
+      ================================================ */
+
+      function aliases(answer) {
+
+        if (Array.isArray(answer.aliases)) {
+
+          return answer.aliases;
+
+        }
+
+        if (typeof answer.aliases === "string") {
+
+          return answer.aliases
+            .split("|")
+            .filter(Boolean);
+
+        }
+
+        return [];
+
+      }
+
+      /* ================================================
+         MANIFEST LADEN
+      ================================================ */
+
+      async function loadManifest(category) {
+
+        if (manifests.has(category)) {
+
+          return manifests.get(category);
+
+        }
+
+        const url =
+          "antwoorden/gebouwd/" +
+          encodeURIComponent(category) +
+          "/manifest.json";
+
+        const response = await fetch(url, {
+
+          cache: "no-cache"
+
+        });
+
+        if (!response.ok) {
+
+          throw new Error(
+            "Manifest laden mislukt: HTTP " +
+            response.status
+          );
+
+        }
+
+        const manifest = await response.json();
+
+        if (!Array.isArray(manifest.questions)) {
+
+          throw new Error(
+            "Het manifest bevat geen vragen."
+          );
+
+        }
+
+        manifests.set(category, manifest);
+
+        return manifest;
+
+      }
+
+      /* ================================================
+         CATEGORIEËN
+      ================================================ */
+
+      function fillCategories() {
+
+        const categories =
+          LOADER.statistieken().categorieen;
+
+        $("category-select").replaceChildren();
+
+        for (const category of categories) {
+
+          const option =
+            document.createElement("option");
+
+          option.value = category;
+
+          option.textContent =
+            category.charAt(0).toUpperCase() +
+            category.slice(1);
+
+          $("category-select").appendChild(option);
+
+        }
+
+      }
+
+      /* ================================================
+         VRAGEN LADEN
+      ================================================ */
+
+      async function fillQuestions() {
+
+        const token = ++loadToken;
+
+        const category =
+          $("category-select").value;
+
+        activeBank = null;
+
+        updateControls();
+
+        $("question-select").disabled = true;
+
+        status("Vragen worden geladen...");
+
+        try {
+
+          const manifest =
+            await loadManifest(category);
+
+          if (token !== loadToken) return;
+
+          $("question-select").replaceChildren();
+
+          for (const question of manifest.questions) {
+
+            const option =
+              document.createElement("option");
+
+            option.value = question.id;
+
+            option.textContent =
+              String(question.questionNumber || "") +
+              " — " +
+              question.question +
+              " (" +
+              question.answerCount +
+              " antwoorden)";
+
+            $("question-select").appendChild(option);
+
+          }
+
+          $("question-select").disabled = false;
+
+          // Standaard vraag 11: zeedieren.
+
+          if (
+            category === "dieren" &&
+            manifest.questions.some(
+              q => q.id === "qb650-dieren-11"
+            )
+          ) {
+
+            $("question-select").value =
+              "qb650-dieren-11";
+
+          }
+
+          await selectQuestion();
+
+        } catch (error) {
+
+          if (token !== loadToken) return;
+
+          status(error.message, "error");
+
+        }
+
+      }
+
+      /* ================================================
+         ANTWOORDBANK LADEN
+      ================================================ */
+
+      async function selectQuestion() {
+
+        const token = ++loadToken;
+
+        const id =
+          $("question-select").value;
+
+        if (!id) return;
+
+        activeBank = null;
+
+        resetTest();
+
+        updateControls();
+
+        status("Antwoordbank laden...");
+
+        const start = performance.now();
+
+        try {
+
+          const bank =
+            await LOADER.laad(id);
+
+          if (token !== loadToken) return;
+
+          if (!bank) {
+
+            throw new Error(
+              "Geen antwoordbank beschikbaar."
+            );
+
+          }
+
+          activeBank = bank;
+
+          const duration =
+            performance.now() - start;
+
+          $("answer-count").textContent =
+            bank.answers.length.toLocaleString("nl-NL");
+
+          $("rocket-count").textContent =
+            bank.answers.filter(
+              answer => answer.isRocket
+            ).length.toLocaleString("nl-NL");
+
+          $("alias-count").textContent =
+            bank.answers.reduce(
+              (total, answer) =>
+                total + aliases(answer).length,
+              0
+            ).toLocaleString("nl-NL");
+
+          $("load-time").textContent =
+            Math.round(duration) + " ms";
+
+          $("question-text").textContent =
+            bank.question;
+
+          $("question-category").textContent =
+            bank.category || "KENNIS";
+
+          status(
+            "✅ Antwoordbank succesvol geladen.",
+            "success"
+          );
+
+          feedback(
+            "Typ een antwoord om de controle te testen."
+          );
+
+          updateControls();
+
+          renderAnswerTable();
+
+          updateDebug();
+
+          $("answer-input").focus();
+
+        } catch (error) {
+
+          if (token !== loadToken) return;
+
+          status(
+            "❌ " + error.message,
+            "error"
+          );
+
+          activeBank = null;
+
+          updateControls();
+
+        }
+
+      }
+
+      /* ================================================
+         SUGGESTIES
+      ================================================ */
+
+      function hideSuggestions() {
+
+        $("suggestion-box").hidden = true;
+
+        $("suggestion-list").replaceChildren();
+
+        activeSuggestions = [];
+
+      }
+
+      function showSuggestions(suggestions) {
+
+        hideSuggestions();
+
+        activeSuggestions = suggestions;
+
+        for (const suggestion of suggestions) {
+
+          const button =
+            document.createElement("button");
+
+          button.type = "button";
+
+          button.className =
+            "duel-suggestion-button";
+
+          button.textContent =
+            suggestion.answer;
+
+          button.addEventListener("click", () => {
+
+            if (timerExpired || !activeBank) {
+
+              hideSuggestions();
+
+              return;
+
+            }
+
+            const result = LOADER.controleerAntwoord(
+
+              activeBank,
+
+              suggestion.answer,
+
+              {
+
+                gebruikteSleutels: [...usedKeys]
+
+              }
+
+            );
+
+            if (result.status !== "correct") {
+
+              feedback(
+                "Dit antwoord kan niet meer worden gebruikt.",
+                "bad"
+              );
+
+              hideSuggestions();
+
+              return;
+
+            }
+
+            confirmedCount++;
+
+            $("answer-input").value =
+              suggestion.answer;
+
+            hideSuggestions();
+
+            submitAnswer();
+
+          });
+
+          $("suggestion-list").appendChild(button);
+
+        }
+
+        $("suggestion-box").hidden = false;
+
+      }
+
+      /* ================================================
+         ANTWOORD CONTROLEREN
+      ================================================ */
+
+      function submitAnswer() {
+
+        if (!activeBank || timerExpired) {
+
+          return;
+
+        }
+
+        if (
+          deadline !== null &&
+          Date.now() >= deadline
+        ) {
+
+          updateTimer();
+
+          return;
+
+        }
+
+        const typed =
+          $("answer-input").value.trim();
+
+        if (!typed) {
+
+          return;
+
+        }
+
+        hideSuggestions();
+
+        const result = LOADER.controleerAntwoord(
+
+          activeBank,
+
+          typed,
+
+          {
+
+            gebruikteSleutels: [...usedKeys]
+
+          }
+
+        );
+
+        if (result.status === "correct") {
+
+          const answer = result.answer;
+
+          usedKeys.add(result.key);
+
+          usedAnswers.push({
+
+            answer: answer.answer,
+
+            points: answer.points,
+
+            isRocket: answer.isRocket
+
+          });
+
+          totalScore += answer.points;
+
+          correctCount++;
+
+          if (answer.isRocket) {
+
+            feedback(
+
+              "🚀 RAKETANTWOORD! " +
+              answer.answer +
+              " — 100 punten!",
+
+              "rocket"
+
+            );
+
+          } else {
+
+            feedback(
+
+              "✅ Correct! " +
+              answer.answer +
+              " — " +
+              answer.points +
+              " punten.",
+
+              "good"
+
+            );
+
+          }
+
+          $("answer-input").value = "";
+
+          $("answer-input").focus();
+
+        } else if (result.status === "gebruikt") {
+
+          feedback(
+
+            "🚫 Dit antwoord is al gebruikt.",
+
+            "bad"
+
+          );
+
+        } else if (result.status === "suggestie") {
+
+          feedback(
+
+            "Bijna goed! Bedoel je een van deze antwoorden?",
+
+            "suggestion"
+
+          );
+
+          showSuggestions(result.suggestions);
+
+        } else {
+
+          incorrectCount++;
+
+          feedback(
+
+            "❌ Dit antwoord wordt niet herkend.",
+
+            "bad"
+
+          );
+
+        }
+
+        renderStats();
+
+        updateDebug();
+
+      }
+
+      /* ================================================
+         STATISTIEKEN
+      ================================================ */
+
+      function renderStats() {
+
+        $("total-score").textContent =
+          totalScore;
+
+        $("correct-count").textContent =
+          correctCount;
+
+        $("incorrect-count").textContent =
+          incorrectCount;
+
+        $("suggestion-count").textContent =
+          confirmedCount;
+
+        $("used-list").replaceChildren();
+
+        if (!usedAnswers.length) {
+
+          const element =
+            document.createElement("span");
+
+          element.className = "empty";
+
+          element.textContent =
+            "Nog geen antwoorden.";
+
+          $("used-list").appendChild(element);
+
+          return;
+
+        }
+
+        for (const answer of usedAnswers) {
+
+          const element =
+            document.createElement("span");
+
+          element.className = "used-answer";
+
+          element.textContent =
+
+            (answer.isRocket ? "🚀 " : "") +
+
+            answer.answer +
+
+            " (+" +
+
+            answer.points +
+
+            ")";
+
+          $("used-list").appendChild(element);
+
+        }
+
+      }
+
+      /* ================================================
+         TIMER
+      ================================================ */
+
+      function startTimer() {
+
+        if (!activeBank) return;
+
+        deadline = Date.now() + 14000;
+
+        timerExpired = false;
+
+        hideSuggestions();
+
+        updateControls();
+
+        updateTimer();
+
+        $("answer-input").focus();
+
+      }
+
+      function stopTimer() {
+
+        deadline = null;
+
+        timerExpired = false;
+
+        $("timer-display").textContent = "∞";
+
+        $("timer-display").classList.remove("urgent");
+
+        updateControls();
+
+      }
+
+      function updateTimer() {
+
+        if (deadline === null) return;
+
+        const seconds = Math.max(
+
+          0,
+
+          Math.ceil(
+            (deadline - Date.now()) / 1000
+          )
+
+        );
+
+        $("timer-display").textContent =
+          seconds;
+
+        $("timer-display").classList.toggle(
+
+          "urgent",
+
+          seconds <= 4
+
+        );
+
+        if (seconds === 0 && !timerExpired) {
+
+          timerExpired = true;
+
+          hideSuggestions();
+
+          feedback(
+
+            "⏱️ De bedenktijd is voorbij.",
+
+            "bad"
+
+          );
+
+          updateControls();
+
+        }
+
+      }
+
+      /* ================================================
+         BEDIENING
+      ================================================ */
+
+      function updateControls() {
+
+        const enabled =
+          Boolean(activeBank) && !timerExpired;
+
+        $("answer-input").disabled = !enabled;
+
+        $("submit-button").disabled = !enabled;
+
+        $("start-timer").disabled = !activeBank;
+
+      }
+
+      function resetTest() {
+
+        usedKeys = new Set();
+
+        usedAnswers = [];
+
+        totalScore = 0;
+
+        correctCount = 0;
+
+        incorrectCount = 0;
+
+        confirmedCount = 0;
+
+        $("answer-input").value = "";
+
+        hideSuggestions();
+
+        stopTimer();
+
+        renderStats();
+
+        feedback(
+          "Test gereset. Je kunt opnieuw beginnen."
+        );
+
+        updateDebug();
+
+      }
+
+      /* ================================================
+         ANTWOORDTABEL
+      ================================================ */
+
+      function renderAnswerTable() {
+
+        const tbody = $("answer-table");
+
+        tbody.replaceChildren();
+
+        if (!activeBank) {
+
+          $("search-count").textContent =
+            "Geen antwoordbank geladen.";
+
+          return;
+
+        }
+
+        const search = LOADER.normaliseer(
+
+          $("search-input").value
+
+        );
+
+        const filter =
+          $("score-filter").value;
+
+        let filtered =
+          activeBank.answers.filter(answer => {
+
+            if (search) {
+
+              const names = [
+
+                answer.answer,
+
+                ...aliases(answer)
+
+              ];
+
+              if (!names.some(
+
+                name => LOADER.normaliseer(name)
+                  .includes(search)
+
+              )) {
+
+                return false;
+
+              }
+
+            }
+
+            if (filter !== "all") {
+
+              const [min, max] =
+                filter.split("-").map(Number);
+
+              if (
+                answer.points < min ||
+                answer.points > max
+              ) {
+
+                return false;
+
+              }
+
+            }
+
+            return true;
+
+          });
+
+        filtered = filtered.slice().sort(
+
+          (a, b) => a.points - b.points ||
+
+            a.answer.localeCompare(b.answer, "nl")
+
+        );
+
+        const maxRows = 250;
+
+        $("search-count").textContent =
+
+          filtered.length.toLocaleString("nl-NL") +
+
+          " resultaten gevonden. Maximaal " +
+
+          maxRows +
+
+          " worden tegelijk weergegeven.";
+
+        for (const answer of filtered.slice(0, maxRows)) {
+
+          const row =
+            document.createElement("tr");
+
+          const name =
+            document.createElement("td");
+
+          name.textContent =
+            answer.answer;
+
+          const synonyms =
+            document.createElement("td");
+
+          synonyms.textContent =
+            aliases(answer).join(", ") || "—";
+
+          const points =
+            document.createElement("td");
+
+          points.className =
+
+            answer.isRocket
+
+              ? "rocket-points"
+
+              : "points";
+
+          points.textContent =
+
+            (answer.isRocket ? "🚀 " : "") +
+
+            answer.points;
+
+          row.append(name, synonyms, points);
+
+          tbody.appendChild(row);
+
+        }
+
+      }
+
+      /* ================================================
+         AUTOMATISCHE TESTRESULTATEN
+      ================================================ */
+
+      function showTests(tests) {
+
+        const container =
+          $("test-results");
+
+        container.replaceChildren();
+
+        const passed =
+          tests.filter(test => test.passed).length;
+
+        const heading =
+          document.createElement("h3");
+
+        heading.textContent =
+
+          passed +
+
+          "/" +
+
+          tests.length +
+
+          " controles geslaagd";
+
+        container.appendChild(heading);
+
+        for (const test of tests) {
+
+          const element =
+            document.createElement("div");
+
+          element.className =
+
+            "test-result " +
+
+            (test.passed ? "passed" : "failed");
+
+          element.textContent =
+
+            (test.passed ? "✅ " : "❌ ") +
+
+            test.name +
+
+            (test.detail ? " — " + test.detail : "");
+
+          container.appendChild(element);
+
+        }
+
+      }
+
+      /* ================================================
+         TYPEFOUTTESTS
+      ================================================ */
+
+      function runTypoTests() {
+
+        const results =
+          LOADER.testTypefouten();
+
+        showTests(
+
+          results.resultaten.map(test => ({
+
+            name: test.invoer,
+
+            passed: test.geslaagd,
+
+            detail:
+
+              test.resultaat +
+
+              (test.suggesties
+                ? ": " + test.suggesties
+                : "")
+
+          }))
+
+        );
+
+      }
+
+      /* ================================================
+         ANTWOORDBANKTESTS
+      ================================================ */
+
+      function runBankTests() {
+
+        if (!activeBank) return;
+
+        const tests = [];
+
+        const names = new Set();
+
+        let duplicates = 0;
+
+        let invalidPoints = 0;
+
+        let invalidRockets = 0;
+
+        let exactFailures = 0;
+
+        for (const answer of activeBank.answers) {
+
+          const key =
+            LOADER.normaliseer(answer.answer);
+
+          if (names.has(key)) {
+
+            duplicates++;
+
+          }
+
+          names.add(key);
+
+          if (
+            !Number.isInteger(answer.points) ||
+            answer.points < 10 ||
+            answer.points > 100
+          ) {
+
+            invalidPoints++;
+
+          }
+
+          if (
+
+            (answer.isRocket === true) !==
+
+            (answer.points === 100)
+
+          ) {
+
+            invalidRockets++;
+
+          }
+
+          const found = LOADER.zoekAntwoord(
+
+            activeBank,
+
+            answer.answer
+
+          );
+
+          if (found !== answer) {
+
+            exactFailures++;
+
+          }
+
+        }
+
+        tests.push({
+
+          name: "Antwoordbank bevat antwoorden",
+
+          passed: activeBank.answers.length > 0,
+
+          detail: activeBank.answers.length + " antwoorden"
+
+        });
+
+        tests.push({
+
+          name: "Geen dubbele hoofdnamen",
+
+          passed: duplicates === 0,
+
+          detail: duplicates + " dubbele namen"
+
+        });
+
+        tests.push({
+
+          name: "Alle punten tussen 10 en 100",
+
+          passed: invalidPoints === 0,
+
+          detail: invalidPoints + " ongeldige scores"
+
+        });
+
+        tests.push({
+
+          name: "Raketantwoorden precies 100 punten",
+
+          passed: invalidRockets === 0,
+
+          detail: invalidRockets + " fouten"
+
+        });
+
+        tests.push({
+
+          name: "Alle hoofdnamen worden herkend",
+
+          passed: exactFailures === 0,
+
+          detail: exactFailures + " mislukte antwoorden"
+
+        });
+
+        showTests(tests);
+
+      }
+
+      /* ================================================
+         PUNTENTEST ZEEDIEREN
+      ================================================ */
+
+      async function runScoreTests() {
+
+        try {
+
+          const bank = await LOADER.laad(
+
+            "qb650-dieren-11"
+
+          );
+
+          const expected = [
+
+            ["Walvis", 10],
+
+            ["Haai", 10],
+
+            ["Dolfijn", 10],
+
+            ["Octopus", 15],
+
+            ["Kwal", 18],
+
+            ["Zeepaardje", 25],
+
+            ["Zwaardvis", 30],
+
+            ["Zee-egel", 35],
+
+            ["Zeeslang", 42],
+
+            ["Maanvis", 48],
+
+            ["Narwal", 53],
+
+            ["Vampierinktvis", 87]
+
+          ];
+
+          const tests = expected.map(
+
+            ([name, points]) => {
+
+              const answer = LOADER.zoekAntwoord(
+
+                bank,
+
+                name
+
+              );
+
+              return {
+
+                name,
+
+                passed:
+
+                  Boolean(answer) &&
+
+                  answer.points === points,
+
+                detail: answer
+
+                  ? "Verwacht " +
+
+                    points +
+
+                    ", gekregen " +
+
+                    answer.points +
+
+                    (answer.isRocket ? " 🚀" : "")
+
+                  : "Antwoord ontbreekt"
+
+              };
+
+            }
+
+          );
+
+          showTests(tests);
+
+        } catch (error) {
+
+          showTests([{
+
+            name: "Zeedieren laden",
+
+            passed: false,
+
+            detail: error.message
+
+          }]);
+
+        }
+
+      }
+
+      /* ================================================
+         DEBUG-INFORMATIE
+      ================================================ */
+
+      function updateDebug() {
+
+        $("debug-info").textContent = JSON.stringify({
+
+          loaderVersion: LOADER.version,
+
+          vraagId: activeBank?.id || null,
+
+          vraag: activeBank?.question || null,
+
+          dataVersion: activeBank?.dataVersion || null,
+
+          antwoorden: activeBank?.answers?.length || 0,
+
+          gebruikteAntwoorden: usedKeys.size,
+
+          score: totalScore,
+
+          correct: correctCount,
+
+          incorrect: incorrectCount,
+
+          bevestigdeSuggesties: confirmedCount,
+
+          actieveSuggesties: activeSuggestions.map(
+
+            item => item.answer
+
+          ),
+
+          timerActief: deadline !== null,
+
+          timerVerlopen: timerExpired,
+
+          loader: LOADER.statistieken()
+
+        }, null, 2);
+
+      }
+
+      /* ================================================
+         EVENTLISTENERS
+      ================================================ */
+
+      $("category-select").addEventListener(
+
+        "change",
+
+        fillQuestions
+
+      );
+
+      $("question-select").addEventListener(
+
+        "change",
+
+        selectQuestion
+
+      );
+
+      $("test-form").addEventListener(
+
+        "submit",
+
+        event => {
+
+          event.preventDefault();
+
+          submitAnswer();
+
+        }
+
+      );
+
+      $("answer-input").addEventListener(
+
+        "input",
+
+        hideSuggestions
+
+      );
+
+      $("start-timer").addEventListener(
+
+        "click",
+
+        startTimer
+
+      );
+
+      $("stop-timer").addEventListener(
+
+        "click",
+
+        stopTimer
+
+      );
+
+      $("reset-test").addEventListener(
+
+        "click",
+
+        resetTest
+
+      );
+
+      $("search-button").addEventListener(
+
+        "click",
+
+        renderAnswerTable
+
+      );
+
+      $("search-input").addEventListener(
+
+        "keydown",
+
+        event => {
+
+          if (event.key === "Enter") {
+
+            event.preventDefault();
+
+            renderAnswerTable();
+
+          }
+
+        }
+
+      );
+
+      $("score-filter").addEventListener(
+
+        "change",
+
+        renderAnswerTable
+
+      );
+
+      $("run-typo-tests").addEventListener(
+
+        "click",
+
+        runTypoTests
+
+      );
+
+      $("run-bank-tests").addEventListener(
+
+        "click",
+
+        runBankTests
+
+      );
+
+      $("run-score-tests").addEventListener(
+
+        "click",
+
+        runScoreTests
+
+      );
+
+      setInterval(updateTimer, 100);
+
+      /* ================================================
+         INITIALISATIE
+      ================================================ */
+
+      async function initialize() {
+
+        if (!LOADER || !LOADER.controleerAntwoord) {
+
+          status(
+
+            "De antwoord-loader V9.4.1 ontbreekt.",
+
+            "error"
+
+          );
+
+          return;
+
+        }
+
+        fillCategories();
+
+        await fillQuestions();
+
+      }
+
+      if (!LOADER) {
+
+        status(
+
+          "❌ Centrale antwoord-loader niet gevonden.",
+
+          "error"
+
+        );
+
+        return;
+
+      }
+
+      initialize();
+
+    })();
+
+  </script>
+
+</body>
+</html>
