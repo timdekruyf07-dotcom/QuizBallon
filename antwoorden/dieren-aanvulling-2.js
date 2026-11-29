@@ -38379,87 +38379,364 @@
   // op basis van antwoorden van spelers.
 
   function eindZeldzaamheidV92(
-    record,
-    nummer
-  ) {
+  // ============================================================
+  // V9.3 - ABSOLUTE MOEILIJKHEIDSSCORES
+  // ============================================================
 
-    const alleNamen = [
+  const scoreSet = tekst =>
+    new Set(
+      tekst
+        .split(";")
+        .map(eindNormaliseerV92)
+        .filter(Boolean)
+    );
 
+  // Algemeen bekende dieren
+
+  const score_algemeen = scoreSet(`
+    Hond;Kat;Huiskat;Muis;Rat;Konijn;Haas;Cavia;
+    Hamster;Paard;Pony;Ezel;Koe;Stier;Schaap;Geit;
+    Varken;Kip;Haan;Eend;Gans;Zwaan;Leeuw;Tijger;
+    Olifant;Giraf;Zebra;Neushoorn;Nijlpaard;Aap;
+    Gorilla;Chimpansee;Orang-oetan;Beer;IJsbeer;
+    Bruine beer;Panda;Reuzenpanda;Vos;Wolf;Hert;
+    Ree;Egel;Mol;Eekhoorn;Kangoeroe;Koala;
+    Luiaard;Kameel;Dromedaris;Krokodil;Alligator;
+    Slang;Hagedis;Schildpad;Kikker;Pad;Salamander;
+    Haai;Walvis;Dolfijn;Orka;Goudvis;Zalm;Tonijn;
+    Haring;Karper;Paling;Snoek;Octopus;Inktvis;
+    Kwal;Zeester;Krab;Kreeft;Garnaal;Mossel;
+    Oester;Zeehond;Walrus;Pinguïn;Struisvogel;
+    Papegaai;Parkiet;Uil;Arend;Valk;Mus;Merel;
+    Duif;Meeuw;Kraai;Ekster;Roodborst;Koolmees;
+    Pimpelmees;Flamingo;Pauw;Specht;Toekan;
+    Vleermuis;Vlinder;Mier;Bij;Wesp;Hommel;
+    Mug;Vlieg;Libel;Sprinkhaan;Krekel;Kever;
+    Lieveheersbeestje;Spin;Vogelspin;Schorpioen;
+    Slak;Naaktslak;Regenworm;Duizendpoot;Pissebed;
+    Dinosaurus;Tyrannosaurus rex;Triceratops;
+    Stegosaurus;Mammoet;Dodo;Megalodon
+  `);
+
+  // Bekende dieren die minder snel worden bedacht
+
+  const score_middel = scoreSet(`
+    Jachtluipaard;Luipaard;Jaguar;Poema;Lynx;
+    Sneeuwluipaard;Serval;Caracal;Ocelot;Fennek;
+    Coyote;Jakhals;Hyena;Stokstaartje;Wasbeer;
+    Neusbeer;Rode panda;Veelvraat;Das;Otter;
+    Bever;Bunzing;Hermelijn;Wezel;Boommarter;
+    Steenmarter;Fret;Capibara;Chinchilla;Degoe;
+    Gerbil;Muskusrat;Beverrat;Marmot;Prairiehond;
+    Stekelvarken;Wombat;Quokka;Wallaby;
+    Tasmaanse duivel;Vogelbekdier;Mierenegel;
+    Aardvarken;Miereneter;Reuzenmiereneter;
+    Schubdier;Gordeldier;Okapi;Tapir;Bizon;
+    Wisent;Jak;Muskusos;Buffel;Eland;Rendier;
+    Gazelle;Antilope;Impala;Springbok;Gnoe;
+    Koedoe;Lama;Alpaca;Guanaco;Vicuna;
+    Wrattenzwijn;Mandril;Baviaan;Ringstaartmaki;
+    Gibbon;Siamang;Bonobo;Neusaap;Brulaap;
+    Slingeraap;Kapucijnaap;Spookdiertje;Galago;
+    Vleerhond;Potvis;Narwal;Beloega;Bultrug;
+    Blauwe vinvis;Bruinvis;Griend;Doegong;
+    Lamantijn;Zeeotter;Zeeolifant;Zeeluipaard;
+    Zeeleeuw;Witte haai;Tijgerhaai;Walvishaai;
+    Hamerhaai;Groenlandse haai;Reuzenhaai;
+    Manta;Pijlstaartrog;Zwaardvis;Zeilvis;
+    Barracuda;Piranha;Kogelvis;Clownvis;
+    Zeepaardje;Murene;Zeeduivel;Zeewolf;
+    Zeekomkommer;Zee-egel;Zeespons;Zeeanemoon;
+    Zeekat;Nautilus;Reuzeninktvis;
+    Blauwringoctopus;Heremietkreeft;Langoest;
+    Koningskrab;Zeepok;Krill;Komodovaraan;
+    Leguaan;Gekko;Kameleon;Baardagaam;
+    Hazelworm;Python;Cobra;Ratelslang;Anaconda;
+    Zwarte mamba;Boa constrictor;Axolotl;Olm;
+    Gifkikker;Boomkikker;Vuursalamander;
+    Brughagedis;Kasuaris;Emoe;Nandoe;Kiwi;
+    Kakapo;Pelikaan;Aalscholver;Papegaaiduiker;
+    IJsvogel;Lepelaar;Ooievaar;Reiger;Kraanvogel;
+    Gier;Condor;Secretarisvogel;Neushoornvogel;
+    Kookaburra;Kolibrie;Valkparkiet;Grasparkiet;
+    Kaketoe;Ara;Paradijsvogel;Kerkuil;Bosuil;
+    Oehoe;Sneeuwuil;Buizerd;Havik;Sperwer;
+    Slechtvalk;Torenvalk;Wandelende tak;
+    Wandelend blad;Bidsprinkhaan;Hoornaar;
+    Meikever;Vliegend hert;Kruisspin;Wespspin;
+    Springspin;Hooiwagen;Zilvervisje;Oorworm;
+    Termiet;Bladluis;Teek;Vlo;Hoofdluis;
+    Miljoenpoot;Beerdiertje;Velociraptor;
+    Brachiosaurus;Diplodocus;Brontosaurus;
+    Spinosaurus;Allosaurus;Ankylosaurus;
+    Pteranodon;Pterodactylus;Mosasaurus;
+    Plesiosaurus;Ichthyosaurus;Sabeltandtijger;
+    Wolharige neushoorn;Tasmaanse tijger;
+    Reuzenalk;Trekduif;Quagga;Oeros;
+    Trilobiet;Ammoniet
+  `);
+
+  // Bekende dierenrassen
+
+  const score_rassen = scoreSet(`
+    Labrador;Labrador retriever;Golden retriever;
+    Duitse herder;Mechelse herder;Bordercollie;
+    Australische herder;Dalmatiër;Chihuahua;
+    Franse bulldog;Engelse bulldog;Mopshond;
+    Beagle;Teckel;Poedel;Dwergpoedel;Rottweiler;
+    Dobermann;Boxer;Husky;Siberische husky;
+    Shiba inu;Akita;Berner sennenhond;
+    Sint-bernard;Newfoundlander;Duitse dog;
+    Jack russell;Yorkshireterriër;Maltezer;
+    Shih tzu;Cocker spaniel;
+    Cavalier king charles spaniel;Maine coon;
+    Britse korthaar;Pers;Siamese kat;Bengaal;
+    Ragdoll;Sphynx;Noorse boskat;Siberische kat;
+    Fries paard;Haflinger;Shetlandpony;
+    Arabisch volbloed;Engels volbloed;Tinker;Fjord
+  `);
+
+  // Meest voor de hand liggende antwoorden
+  // Afzonderlijk ingesteld voor alle 50 vragen
+
+  const scoreTypisch = new Map(
+    Object.entries({
+
+      1: "Vis;Goudvis;Haai;Walvis;Dolfijn;Krab;Kreeft;Octopus;Kwal;Zeehond",
+
+      2: "Vogel;Duif;Mus;Meeuw;Arend;Vleermuis;Vlinder;Bij;Wesp;Vlieg",
+
+      3: "Leeuw;Tijger;Olifant;Giraf;Zebra;Gorilla;Aap;Neushoorn;Nijlpaard;Pinguïn;Stokstaartje",
+
+      4: "Hond;Kat;Paard;Koe;Schaap;Geit;Leeuw;Tijger;Olifant",
+
+      5: "Leeuw;Olifant;Giraf;Zebra;Neushoorn;Nijlpaard;Jachtluipaard",
+
+      6: "Hert;Ree;Vos;Wolf;Eekhoorn;Wild zwijn;Das;Uil",
+
+      7: "Kip;Eend;Vogel;Schildpad;Krokodil;Slang;Kikker",
+
+      8: "Hond;Kat;Konijn;Cavia;Hamster;Goudvis;Parkiet",
+
+      9: "Olifant;Giraf;Walvis;Neushoorn;Nijlpaard",
+
+      10: "Mier;Vlieg;Mug;Bij;Wesp;Vlo;Hoofdluis",
+
+      11: "Haai;Walvis;Dolfijn;Kwal;Octopus;Zeester;Krab",
+
+      12: "Aap;Gorilla;Jaguar;Tijger;Papegaai;Toekan;Slang",
+
+      13: "Koe;Varken;Schaap;Geit;Paard;Kip;Eend",
+
+      14: "Vis;Dolfijn;Walvis;Haai;Eend;Pinguïn;Otter",
+
+      15: "Miereneter;Kikker;Spin;Kameleon;Vleermuis",
+
+      16: "Koe;Schaap;Geit;Paard;Konijn;Giraf;Olifant",
+
+      17: "Leeuw;Tijger;Haai;Wolf;Krokodil;Slang;Orka",
+
+      18: "Hond;Kat;Muis;Paard;Aap;Kangoeroe;Leeuw",
+
+      19: "Koe;Geit;Neushoorn;Stier;Buffel;Schaap",
+
+      20: "Hond;Kat;Beer;Konijn;Schaap;Vos;Wolf",
+
+      21: "Slang;Vis;Krokodil;Hagedis;Schubdier",
+
+      22: "Vogel;Kip;Eend;Duif;Papegaai;Pinguïn;Pauw",
+
+      23: "Kangoeroe;Koala;Wombat;Emoe;Vogelbekdier",
+
+      24: "IJsbeer;Pinguïn;Poolvos;Rendier;Walrus",
+
+      25: "Kameel;Dromedaris;Schorpioen;Fennek;Slang",
+
+      26: "Vos;Ree;Egel;Mol;Merel;Huismus;Eekhoorn",
+
+      27: "Uil;Vleermuis;Egel;Das;Vos;Nachtvlinder",
+
+      28: "Egel;Marmot;Vleermuis;Bruine beer",
+
+      29: "Jachtluipaard;Paard;Leeuw;Slechtvalk",
+
+      30: "Luiaard;Slak;Schildpad;Naaktslak",
+
+      31: "Aap;Eekhoorn;Koala;Luiaard;Orang-oetan",
+
+      32: "Mol;Regenworm;Mier;Konijn;Das",
+
+      33: "Schildpad;Gordeldier;Landschildpad;Waterschildpad",
+
+      34: "Kangoeroe;Kikker;Konijn;Sprinkhaan;Vlo",
+
+      35: "Aap;Kat;Eekhoorn;Koala;Geit",
+
+      36: "Giraf;Struisvogel;Zwaan;Flamingo;Kameel",
+
+      37: "Vis;Otter;Bever;Krokodil;Nijlpaard",
+
+      38: "Vis;Karper;Snoek;Baars;Kikker",
+
+      39: "Krab;Meeuw;Kwal;Zeehond;Zeester",
+
+      40: "Wolf;Leeuw;Olifant;Mier;Bij;Dolfijn",
+
+      41: "Vogel;Duif;Mus;Ooievaar;Mier;Wesp",
+
+      42: "Kameleon;Octopus;Zeekat;Inktvis",
+
+      43: "Dinosaurus;Dodo;Mammoet;Tyrannosaurus rex;Megalodon",
+
+      44: "Schildpad;Olifant;Groenlandse haai",
+
+      45: "Slang;Cobra;Schorpioen;Zwarte mamba;Ratelslang",
+
+      46: "Koe;Varken;Kip;Schaap;Geit",
+
+      47: "Pauw;Papegaai;Flamingo;Vlinder;Kameleon",
+
+      48: "Zebra;Tijger;Clownvis;Okapi",
+
+      49: "Jachtluipaard;Luipaard;Dalmatiër;Lieveheersbeestje",
+
+      50: "Leeuw;Olifant;Giraf;Zebra;Tijger;Haai;Aap"
+
+    }).map(([nummer, tekst]) => [
+      Number(nummer),
+      scoreSet(tekst)
+    ])
+  );
+
+  // Handmatig ingestelde vraagafhankelijke scores
+
+  const scoreOverrides = new Map([
+
+    // Vraag 11 - Zeedieren
+
+    [11, [
+      [10, "Walvis;Haai;Dolfijn"],
+      [15, "Octopus"],
+      [18, "Kwal"],
+      [25, "Zeepaardje"],
+      [30, "Zwaardvis"],
+      [35, "Zee-egel"],
+      [42, "Zeeslang"],
+      [48, "Maanvis"],
+      [53, "Narwal"],
+      [65, "Doegong;Doejong"],
+      [78, "Reuzenisopode"],
+      [87, "Vampierinktvis"],
+      [96, "Reuzenbuiskokerworm"]
+    ]],
+
+    // Vraag 14 - Dieren die kunnen zwemmen
+
+    [14, [
+      [10, "Walvis;Dolfijn;Haai"],
+      [55, "Olifant"]
+    ]]
+
+  ].map(([nummer, groepen]) => [
+
+    nummer,
+
+    groepen.map(([punten, tekst]) => [
+      punten,
+      scoreSet(tekst)
+    ])
+
+  ]));
+
+  // ============================================================
+  // NIEUWE MOEILIJKHEIDSBEREKENING
+  // ============================================================
+
+  function eindZeldzaamheidV92(record, nummer) {
+
+    const namen = [
       record.naam,
-
       ...record.synoniemen
+    ].map(eindNormaliseerV92);
 
-    ];
+    // Prioriteit 1: handmatige score op hoofdnaam
 
-    const oudeIndex =
-      eindOudePuntenV92.get(nummer);
+    for (
+      const [punten, set]
+      of scoreOverrides.get(nummer) || []
+    ) {
 
-    const oudeScores = [];
-
-    if (oudeIndex) {
-
-      for (const naam of alleNamen) {
-
-        const score =
-          oudeIndex.get(
-            eindNormaliseerV92(naam)
-          );
-
-        if (score !== undefined) {
-
-          oudeScores.push(score);
-
-        }
-
+      if (set.has(namen[0])) {
+        return punten;
       }
 
     }
 
-    if (oudeScores.length > 0) {
+    // Prioriteit 2: handmatige score op synoniem
 
-      return Math.min(...oudeScores);
+    for (
+      const [punten, set]
+      of scoreOverrides.get(nummer) || []
+    ) {
+
+      if (namen.some(naam => set.has(naam))) {
+        return punten;
+      }
 
     }
 
-    if (record.punten.has(nummer)) {
+    const heeft = set =>
+      set && namen.some(naam => set.has(naam));
 
-      return record.punten.get(nummer);
+    // Prioriteit 3: typisch antwoord op deze vraag
 
+    if (heeft(scoreTypisch.get(nummer))) {
+      return 10;
     }
 
-    const hoofdnaam = record.naam;
+    // Prioriteit 4: algemeen bekend dier
 
-    const wetenschappelijkeNaam =
-      /^[A-Z][a-z-]+ [a-z-]+(?: [a-z-]+)?$/
-        .test(hoofdnaam);
+    if (heeft(score_algemeen)) {
+      return 25;
+    }
 
-    const hash =
-      eindHashV92(
-        `${nummer}:${hoofdnaam}`
+    // Prioriteit 5: bekend dierenras
+
+    if (heeft(score_rassen)) {
+      return 40;
+    }
+
+    // Prioriteit 6: minder vanzelfsprekend dier
+
+    if (heeft(score_middel)) {
+      return 48;
+    }
+
+    // Prioriteit 7: bestaande bronscore
+
+    const bron = record.punten.get(nummer);
+
+    if (Number.isFinite(bron)) {
+
+      return Math.max(
+        55,
+        Math.min(
+          95,
+          Math.round(bron)
+        )
       );
 
-    if (wetenschappelijkeNaam) {
-
-      return 85 + hash % 15;
-
     }
 
-    if (hoofdnaam.length <= 6) {
+    // Prioriteit 8: specialistische antwoorden
 
-      return 45 + hash % 25;
+    const wetenschappelijk =
+      /^[A-Z][a-z-]+ [a-z-]+(?: [a-z-]+)?$/
+        .test(record.naam);
 
-    }
-
-    if (hoofdnaam.length <= 12) {
-
-      return 60 + hash % 25;
-
-    }
-
-    return 70 + hash % 25;
+    return wetenschappelijk ? 90 : 70;
 
   }
-
   // ============================================================
   // ALIASLIJST OPSCHONEN
   // ============================================================
@@ -38583,34 +38860,17 @@
         const isRocket =
           index >= normaleAntwoorden;
 
-        let points;
+         const points = isRocket
 
-        if (isRocket) {
+          ? 100
 
-          points = 100;
-
-        } else if (normaleAntwoorden <= 1) {
-
-          points = 10;
-
-        } else {
-
-          points = 10 + Math.round(
-
-            index /
-
-            (normaleAntwoorden - 1) *
-
-            89
-
-          );
-
-          points = Math.max(
-            10,
-            Math.min(99, points)
-          );
-
-        }
+          : Math.max(
+              10,
+              Math.min(
+                99,
+                Math.round(antwoord.zeldzaamheid)
+              )
+            );
 
         return {
 
