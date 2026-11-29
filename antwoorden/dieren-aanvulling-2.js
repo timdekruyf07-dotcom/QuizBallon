@@ -37504,7 +37504,690 @@
   // QUIZBALLON V9.2 - AANVULLING 2 - DEEL 8
   // DEFINITIEVE VERWERKING, CONTROLE EN EXPORT
   // ============================================================
+  // ============================================================
+  // QUIZBALLON V9.3 - DEFINITIEVE KORTE DIERENAANVULLING
+  // ============================================================
 
+  const laatsteDierenAanvullingV93 = [
+
+    // ========================================================
+    // VRAAG 3 - DIERENTUIN
+    // ========================================================
+
+    [3, `
+      Babiroessa;Woestijnlynx;Vosmangoeste;
+      Egyptische ichneumon;Canadese otter;
+      Bennetts wallaby;Vierteenegel;
+      Reuzenspringmuis;Hawaïgans;
+      Magelhaengans;Bronskopeend;
+      Bahamapijlstaart;Australische fluiteend;
+      Witwangfluiteend;Roodbekfluiteend;
+      Kuifseriema;Palmgier;Roodsnaveltoekan;
+      Helmhokko;Grote hokko;Waaierkroonduif;
+      Geelvoetduif;Pipa carvalhoi;
+      Okapi;Bongo;Saiga;Takin;
+      Gouden leeuwaapje;Aziatische kleinklauwotter;
+      Kleine panda;Reuzenmiereneter;Aardvarken;
+      Manenwolf;Fossa;Binturong;Gevlekte hyena;
+      Gestreepte hyena;Aardwolf;Laaglandtapir;
+      Maleise tapir;Bergtapir;Dwergnijlpaard
+    `, 60],
+
+    // ========================================================
+    // VRAAG 9 - GROTER DAN EEN MENS
+    // ========================================================
+
+    [9, `
+      Afrikaanse olifant;Aziatische olifant;
+      Savanneolifant;Bosolifant;
+      Witte neushoorn;Zwarte neushoorn;
+      Indische neushoorn;Javaanse neushoorn;
+      Blauwe vinvis;Gewone vinvis;Noordse vinvis;
+      Potvis;Bultrug;Grijze walvis;
+      Groenlandse walvis;Dwergvinvis;
+      Walvishaai;Reuzenhaai;Witte haai;
+      Tijgerhaai;Groenlandse haai;
+      Reuzenmanta;Zeeolifant;
+      Zuidelijke zeeolifant;
+      Noordelijke zeeolifant;
+      Zoutwaterkrokodil;Nijlkrokodil;
+      Orinocokrokodil;Zwarte kaaiman;
+      Komodovaraan;Groene anaconda;
+      Netpython;Birmese python;
+      Tyrannosaurus rex;Diplodocus;
+      Brachiosaurus;Argentinosaurus;
+      Spinosaurus;Triceratops;Stegosaurus
+    `, 65],
+
+    // ========================================================
+    // VRAAG 12 - JUNGLE
+    // ========================================================
+
+    [12, `
+      Okapi;Bongo;Binturong;Fossa;
+      Maleise beer;Brilbeer;Maleise tapir;
+      Laaglandtapir;Sumatraanse neushoorn;
+      Javaanse neushoorn;Bosolifant;
+      Dwergzijdeaapje;Gouden leeuwaapje;
+      Keizertamarin;Witschouderkapucijnaap;
+      Zwarte brulaap;Rode brulaap;
+      Bonobo;Siamang;Withandgibbon;
+      Neusaap;Rode vari;Zwart-witte vari;
+      Groene anaconda;Smaragdboa;
+      Groene boompython;Gaboonadder;
+      Groene basilisk;Helmbasilisk;
+      Harpij;Hoatzin;Quetzal;
+      Roodsnaveltoekan;Reuzentoekan;
+      Geelvleugelara;Groenvleugelara;
+      Blauwgele ara;Hyacintara;
+      Aardbeigifkikker;Gouden gifkikker
+    `, 65],
+
+    // ========================================================
+    // VRAAG 19 - HOORNS
+    // Geen geweien of slagtanden.
+    // ========================================================
+
+    [19, `
+      Bongo;Takin;Saiga;Gems;
+      Alpensteenbok;Spaanse steenbok;
+      Siberische steenbok;Nubische steenbok;
+      Walia-steenbok;Markhor;
+      Blauwschaap;Argali;Moeflon;
+      Dikhoornschaap;Dallschaap;
+      Sneeuwschaap;Muskusos;
+      Grote koedoe;Kleine koedoe;
+      Elandantilope;Reuzenelandantilope;
+      Sabelantilope;Paardantilope;
+      Gemsbok;Arabische oryx;
+      Algazel;Addax;Dibatag;
+      Gerenoek;Springbok;Impala;
+      Damagazelle;Dorcasgazelle;
+      Grantgazelle;Thomsongazelle;
+      Indische antilope;Nilgai;
+      Vierhoornantilope;Sitatoenga;
+      Nyal antilope;Bosbok;
+      Afrikaanse buffel;Anoa;
+      Tamaroe;Gaur;Banteng;Jak
+    `, 70],
+
+    // ========================================================
+    // VRAAG 24 - KOUDE GEBIEDEN
+    // ========================================================
+
+    [24, `
+      Poolhaas;Sneeuwhaas;Poolvos;
+      Musk usos;Lemming;Halsbandlemming;
+      Sneeuwuil;Alpensneeuwhoen;
+      Moerassneeuwhoen;IJsduiker;
+      Kleine alk;Dikbekzeekoet;
+      Ivoormeeuw;Rossmeeuw;
+      Keizerspinguïn;Adéliepinguïn;
+      Stormbandpinguïn;Ezelspinguïn;
+      Weddellzeehond;Krabbeneter;
+      Rosszeehond;Zeeluipaard;
+      Ringelrob;Baardrob;Zadelrob;
+      Klapmuts;Groenlandse walvis;
+      Beloega;Narwal;Groenlandse haai;
+      Antarctische krill;IJsvis;
+      Sneeuwluipaard;Alpenmarmot
+    `, 65],
+
+    // ========================================================
+    // VRAAG 25 - WOESTIJN
+    // ========================================================
+
+    [25, `
+      Fennek;Woestijnkat;Woestijnlynx;
+      Zandkat;Dikstaartgerbil;
+      Reuzenspringmuis;Egyptische springmuis;
+      Woestijnegel;Langoor egel;
+      Addax;Arabische oryx;Gemsbok;
+      Dorcasgazelle;Damagazelle;
+      Somalische wilde ezel;
+      Onager;Woestijnvaraan;
+      Doornstaartagame;Woestijnleguaan;
+      Chuckwalla;Gilamonster;
+      Zandadder;Hoornadder;
+      Zijwinder;Saharazandboa;
+      Woestijnschildpad;
+      Woestijnsprinkhaan;
+      Doodshoofdschorpioen;
+      Arabische dikstaartschorpioen
+    `, 65],
+
+    // ========================================================
+    // VRAAG 27 - NACHTDIEREN
+    // ========================================================
+
+    [27, `
+      Aardwolf;Aardvarken;Fossa;
+      Binturong;Rolstaartbeer;
+      Kinkajoe;Galago;Spookdiertje;
+      Plompe lori;Slanke lori;
+      Vingerdier;Suikereekhoorn;
+      Grote buidelvlieger;
+      Borstelstaartkoeskoes;
+      Tasmaanse duivel;Wombat;
+      Gewone grootoorvleermuis;
+      Kleine hoefijzerneus;
+      Grote hoefijzerneus;
+      Watervleermuis;Meervleermuis;
+      Laatvlieger;Rosse vleermuis;
+      Kerkuil;Bosuil;Ransuil;
+      Oehoe;Steenuil;
+      Nachtzwaluw;Olievogel;
+      Kakapo;Kiwi;Sneeuwhaas;
+      Woestijnkat;Zandkat;
+      Zwartvoetkat;Ocelot;
+      Margay;Bunzing;Steenmarter;
+      Boommar ter;Hermelijn;
+      Europese das;Europese egel;
+      Slaapmuis;Eikelmuis;
+      Hazelmuis;Zevenslaper;
+      Doodshoofdvlinder;Groot avondrood;
+      Windepijlstaart;Ligusterpijlstaart
+    `, 60],
+
+    // ========================================================
+    // VRAAG 28 - WINTERSLAAP
+    // ========================================================
+
+    [28, `
+      Europese egel;West-Europese egel;
+      Oost-Europese egel;
+      Alpenmarmot;Bosmarmot;
+      Geelbuikmarmot;Grijze marmot;
+      Hoary marmot;Olympische marmot;
+      Vancouvermarmot;
+      Arctische grondeekhoorn;
+      Dertienstreepgrondeekhoorn;
+      Europese grondeekhoorn;
+      Gevlekte grondeekhoorn;
+      Slaapmuis;Eikelmuis;
+      Hazelmuis;Zevenslaper;
+      Tuinslaapmuis;Europese hamster;
+      Watervleermuis;Meervleermuis;
+      Franjestaart;Baardvleermuis;
+      Bechsteins vleermuis;
+      Gewone grootoorvleermuis;
+      Kleine hoefijzerneus;
+      Grote hoefijzerneus
+    `, 70],
+
+    // ========================================================
+    // VRAAG 29 - SNELLE DIEREN
+    // ========================================================
+
+    [29, `
+      Gaffelbok;Springbok;Impala;
+      Indische antilope;
+      Thomsongazelle;Grantgazelle;
+      Gnoe;Blauwe gnoe;
+      Onager;Kiang;Struisvogel;
+      Emoe;Nandoe;Haas;
+      Europese haas;Sneeuwhaas;
+      Zwaardvis;Zeilvis;
+      Blauwe marlijn;Zwarte marlijn;
+      Gestreepte marlijn;
+      Kortvinmakreelhaai;
+      Langvinmakreelhaai;
+      Blauwvintonijn;Geelvintonijn;
+      Wahoo;Goudmakreel;
+      Slechtvalk;Steenarend;
+      Giervalk;Boomvalk;
+      Gierzwaluw;Alpengierzwaluw
+    `, 65],
+
+    // ========================================================
+    // VRAAG 34 - SPRINGEN
+    // ========================================================
+
+    [34, `
+      Quokka;Bennetts wallaby;
+      Rode reuzenkangoeroe;
+      Grijze reuzenkangoeroe;
+      Bergkangoeroe;Rotswallaby;
+      Reuzenspringmuis;Egyptische springmuis;
+      Kangoeroerat;Springhaas;
+      Galago;Spookdiertje;
+      Indri;Verreauxs sifaka;
+      Gibbon;Siamang;
+      Roodoogboomkikker;
+      Europese boomkikker;
+      Gouden gifkikker;
+      Aardbeigifkikker;
+      Groene kikker;Heikikker;
+      Bruine kikker;Poelkikker;
+      Meerkikker;Springkikker;
+      Springspin;Zebraspringspin;
+      Huisspringspin;
+      Woestijnsprinkhaan;
+      Treksprinkhaan;Veldkrekel;
+      Sabelsprinkhaan;Schuimcicade
+    `, 60],
+
+    // ========================================================
+    // VRAAG 36 - LANGE NEK
+    // ========================================================
+
+    [36, `
+      Okapi;Bactrische kameel;
+      Dromedaris;Lama;Alpaca;
+      Guanaco;Vicuña;
+      Grote flamingo;Chileense flamingo;
+      Caribische flamingo;Kleine flamingo;
+      Andesflamingo;Jamesflamingo;
+      Blauwe reiger;Purperreiger;
+      Grote zilverreiger;
+      Kleine zilverreiger;
+      Zwarte reiger;Goliathreiger;
+      Witte ooievaar;Zwarte ooievaar;
+      Maraboe;Schoenbekooievaar;
+      Kraanvogel;Saruskraanvogel;
+      Japanse kraanvogel;
+      Kroonkraanvogel;
+      Trompetkraanvogel;
+      Canadese kraanvogel;
+      Jufferkraanvogel;
+      Trompetzwaan;Wilde zwaan;
+      Kleine zwaan;Knobbelzwaan;
+      Zwarte zwaan;Zwarthalszwaan;
+      Slangenhalsvogel;
+      Brachiosaurus;Diplodocus;
+      Mamenchisaurus;Barosaurus;
+      Argentinosaurus;Apatosaurus;
+      Patagotitan;Supersaurus;
+      Elasmosaurus;Plesiosaurus
+    `, 65],
+
+    // ========================================================
+    // VRAAG 41 - NESTEN BOUWEN
+    // ========================================================
+
+    [41, `
+      Roodbekwever;Maskerwever;
+      Gele wever;Dorpwever;
+      Sociable weaver;
+      Bayawever;Kaapse wever;
+      Roodkopwever;Goudwever;
+      Buidelmees;Zuidelijke buidelmees;
+      Staartmees;Winterkoning;
+      Heggenmus;Tuinfluiter;
+      Zwartkop;Grasmus;
+      Kleine karekiet;Grote karekiet;
+      Rietzanger;Bosrietzanger;
+      Fitis;Tjiftjaf;Fluiter;
+      Boomklever;Boomkruiper;
+      Zanglijster;Grote lijster;
+      Kramsvogel;Koperwiek;
+      Appelvink;Groenling;
+      Putter;Kneu;Sijs;
+      Goudvink;Geelgors;Rietgors;
+      Huiszwaluw;Boerenzwaluw;
+      Oeverzwaluw;Roodstuitzwaluw;
+      Vink;Keep;Wielewaal;
+      Bidsprinkhaan niet toevoegen;
+      Papierwesp;Hoornaar;
+      Duitse wesp;Gewone wesp;
+      Honingbij;Bladsnijmier;
+      Rode bosmier;Wevermier
+    `, 65],
+
+    // ========================================================
+    // VRAAG 42 - KLEUR VERANDEREN
+    // ========================================================
+
+    [42, `
+      Panterkameleon;Jemenkameleon;
+      Jacksonkameleon;Parsonkameleon;
+      Tapijtkameleon;Dwergkameleon;
+      Groene anolis;Bruine anolis;
+      Baardagaam;
+      Gewone octopus;Mimic octopus;
+      Kokosoctopus;Dagoctopus;
+      Reuzenoctopus;Blauwringoctopus;
+      Flamboyante zeekat;
+      Gewone zeekat;Dwergzeekat;
+      Sepia officinalis;
+      Sepia apama;
+      Sepia latimanus;
+      Sepia pharaonis;
+      Sepia bandensis;
+      Sepia elegans;
+      Sepia orbignyana;
+      Sepioteuthis lessoniana;
+      Hippocampus reidi;
+      Hippocampus barbouri;
+      Hippocampus erectus;
+      Hippocampus kuda;
+      Hippocampus abdominalis
+    `, 75],
+
+    // ========================================================
+    // VRAAG 44 - LANG LEVEN
+    // ========================================================
+
+    [44, `
+      Groenlandse walvis;Groenlandse haai;
+      Noordkromp;Arctica islandica;
+      Rode zee-egel;
+      Mesocentrotus franciscanus;
+      Strongylocentrotus franciscanus;
+      Galapagosreuzenschildpad;
+      Aldabrareuzenschildpad;
+      Seychellenreuzenschildpad;
+      Brughagedis;
+      Orka;Potvis;Blauwe vinvis;
+      Gewone vinvis;Bultrug;
+      Afrikaanse olifant;
+      Aziatische olifant;
+      Europese steur;Belugasteur;
+      Witte steur;Meersteur;
+      Oranje zaagbuikvis;
+      Rougheye rockfish;
+      Sebastes aleutianus;
+      Sebastes borealis;
+      Sebastes ruberrimus;
+      Sebastes melanostictus
+    `, 75],
+
+    // ========================================================
+    // VRAAG 45 - GIFTIGE DIEREN
+    // ========================================================
+
+    [45, `
+      Gaboonadder;Pofadder;
+      Hoornadder;Zandadder;
+      Zaagschubadder;Russells adder;
+      Gewone lanspuntslang;
+      Bothrops asper;
+      Bothrops atrox;
+      Bothrops jararaca;
+      Bosmeester;Lachesis muta;
+      Binnenlandse taipan;
+      Kusttaipan;Papoeataipan;
+      Oostelijke bruine slang;
+      Westelijke bruine slang;
+      Zwarte tijgerslang;
+      Gewone tijgerslang;
+      Doodsadder;Boomslang;
+      Thelotornis capensis;
+      Geelbuikzeeslang;
+      Gebande zeekrait;
+      Blauwringoctopus;
+      Steenvis;Koraalduivel;
+      Grote pieterman;Kleine pieterman;
+      Kegelslak;Conus geographus;
+      Conus textile;Conus marmoreus;
+      Dooskwal;Irukandji;
+      Gilamonster;Mexicaanse korsthagedis;
+      Gouden gifkikker;
+      Aardbeigifkikker;
+      Blauwe pijlgifkikker;
+      Gele pijlgifkikker;
+      Rhinella horribilis;
+      Reuzenpad
+    `, 70],
+
+    // ========================================================
+    // VRAAG 47 - OPVALLENDE KLEUR
+    // ========================================================
+
+    [47, `
+      Gele doktersvis;
+      Zebrasoma flavescens;
+      Blauwe doktersvis;
+      Paracanthurus hepatus;
+      Mandarijnvis;Koningsgramma;
+      Keizersvis;Franse keizersvis;
+      Blauwe keizersvis;
+      Koraalduivel;Clownvis;
+      Picasso trekkervis;
+      Roodoogboomkikker;
+      Gouden gifkikker;
+      Aardbeigifkikker;
+      Blauwe pijlgifkikker;
+      Gouden leeuwaapje;
+      Rode vari;Rode brulaap;
+      Blauwe pauw;Groene pauw;
+      Goudfazant;Diamantfazant;
+      Regenbooglori;Zonparkiet;
+      Geelvleugelara;
+      Blauwgele ara;Hyacintara;
+      Scharlaken ibis;Roze lepelaar;
+      Bijeneter;Scharrelaar;
+      IJsvogel;Quetzal;
+      Blauwe morpho;Papilio polymnestor;
+      Papilio peranthus;
+      Papilio karna;
+      Papilio lorquinianus;
+      Graphium weiskei;
+      Graphium androcles;
+      Agrias claudina;
+      Agrias amydon;
+      Agrias narcissus;
+      Agrias hewitsoni;
+      Agrias aedon;
+      Prepona laertes;
+      Prepona pylene;
+      Prepona deiphile
+    `, 65],
+
+    // ========================================================
+    // VRAAG 48 - STREPEN
+    // ========================================================
+
+    [48, `
+      Grévyzebra;Bergzebra;
+      Steppezebra;Okapi;
+      Gestreepte hyena;Aardwolf;
+      Gestreept stinkdier;
+      Gestreepte mangoeste;
+      Zebra mangoeste;Bongo;
+      Grote koedoe;Kleine koedoe;
+      Nyal antilope;Bosbok;
+      Gestreepte grondeekhoorn;
+      Dertienstreepgrondeekhoorn;
+      Tijgerhaai;Zebrahaai;
+      Gebande zeekrait;
+      Koraalduivel;Clownvis;
+      Zebravis;Sumatraan;
+      Vijfstreepbarbeel;
+      Tijgerbarbeel;
+      Gestreepte lipvis;
+      Zebramurene;
+      Papilio eurymedon;
+      Papilio alexanor;
+      Graphium androcles;
+      Limenitis arthemis;
+      Limenitis archippus;
+      Limenitis lorquini;
+      Limenitis weidemeyerii
+    `, 70],
+
+    // ========================================================
+    // VRAAG 49 - STIPPEN EN VLEKKEN
+    // ========================================================
+
+    [49, `
+      Ocelot;Margay;Serval;
+      Gevlekte hyena;
+      Nevelpanter;Sneeuwluipaard;
+      Jaguar;Jaguarundi niet toevoegen;
+      Gevlekte koeskoes;
+      Gevlekte buidelmarter;
+      Gevlekte salamander;
+      Vuursalamander;
+      Luipaardgekko;Tokke;
+      Gevlekte python;
+      Gevlekte koningsslang;
+      Parelhoen;Numida meleagris;
+      Helmparelhoen;
+      Spreeuw;Sturnus vulgaris;
+      Appaloosa;Dalmatiër;
+      Walvishaai;Zebrahaai;
+      Luipaardhaai;Triakis semifasciata;
+      Gevlekte adelaarsrog;
+      Aetobatus ocellatus;
+      Aetobatus laticeps;
+      Scyliorhinus torazame;
+      Scyliorhinus capensis;
+      Scyliorhinus torrei;
+      Atelomycterus macleayi;
+      Atelomycterus baliensis;
+      Hemiscyllium freycineti;
+      Hemiscyllium hallstromi;
+      Hemiscyllium trispeculare;
+      Hemiscyllium henryi;
+      Hemiscyllium galei;
+      Hemiscyllium michaeli;
+      Hemiscyllium halmahera;
+      Brenthis daphne;
+      Zygaena lonicerae;
+      Zygaena viciae;
+      Zygaena purpuralis;
+      Zygaena minos;
+      Zygaena carniolica;
+      Zygaena loti;
+      Zygaena transalpina;
+      Zygaena hippocrepidis;
+      Zygaena ephialtes;
+      Antheraea mylitta;
+      Antheraea assamensis;
+      Automeris io
+    `, 70]
+
+  ];
+
+  // ============================================================
+  // BESTAANDE DIERRECORDS VEILIG UITBREIDEN
+  // ============================================================
+
+  let laatsteNieuweKoppelingenV93 = 0;
+  let laatsteBestaandeKoppelingenV93 = 0;
+  let laatsteOvergeslagenV93 = 0;
+
+  for (const [vraagnummer, tekst, punten]
+       of laatsteDierenAanvullingV93) {
+
+    const namen = tekst
+      .split(";")
+      .map(naam => naam.trim())
+      .filter(Boolean)
+      .filter(naam => !naam.includes("niet toevoegen"));
+
+    for (const naam of namen) {
+
+      const resultaten = zoekAlle(naam);
+
+      // Geen nieuwe dubbele of onbekende records maken.
+
+      if (resultaten.length !== 1) {
+
+        laatsteOvergeslagenV93++;
+        continue;
+
+      }
+
+      const record = resultaten[0];
+
+      if (record.vragen.has(vraagnummer)) {
+
+        laatsteBestaandeKoppelingenV93++;
+        continue;
+
+      }
+
+      voegKoppelingToe(
+        record,
+        vraagnummer,
+        punten
+      );
+
+      laatsteNieuweKoppelingenV93++;
+
+    }
+
+  }
+
+  // ============================================================
+  // GERICHTE REPARATIES VAN BEKENDE ONTBREKENDE KOPPELINGEN
+  // ============================================================
+
+  const laatsteReparatiesV93 = [
+
+    ["Europese paling", [26], 35],
+    ["Kaapse pelsrob", [5], 65],
+    ["Aardvarken", [32], 48],
+    ["Roodbekwever", [40], 70],
+    ["Gele doktersvis", [47], 65],
+    ["Blauwe doktersvis", [47], 65],
+    ["Hippocampus reidi", [42], 85],
+    ["Hippocampus barbouri", [42], 85],
+    ["Rhinella horribilis", [45], 85],
+    ["Kakapo", [7, 22], 65],
+    ["Spreeuw", [49], 45],
+    ["Parelhoen", [49], 55],
+    ["Luipaardhaai", [49], 65]
+
+  ];
+
+  for (const [naam, vragen, punten]
+       of laatsteReparatiesV93) {
+
+    const record = dieren.get(normaal(naam))
+      || zoekEen(naam);
+
+    if (!record) continue;
+
+    for (const nummer of vragen) {
+
+      if (!record.vragen.has(nummer)) {
+
+        voegKoppelingToe(
+          record,
+          nummer,
+          punten
+        );
+
+        laatsteNieuweKoppelingenV93++;
+
+      }
+
+    }
+
+  }
+
+  // ============================================================
+  // RAPPORTAGE LAATSTE AANVULLING
+  // ============================================================
+
+  console.group(
+    "QuizBallon V9.3 - Laatste dierenaanvulling"
+  );
+
+  console.table({
+
+    behandeldeVragen:
+      laatsteDierenAanvullingV93.length,
+
+    nieuweKoppelingen:
+      laatsteNieuweKoppelingenV93,
+
+    reedsAanwezig:
+      laatsteBestaandeKoppelingenV93,
+
+    overgeslagen:
+      laatsteOvergeslagenV93
+
+  });
+
+  console.groupEnd();
+
+  // ============================================================
+  // EINDE LAATSTE DIERENAANVULLING V9.3
+  // ============================================================
   const eindStartV92 = Date.now();
 
   const vorigeCategorieV92 =
