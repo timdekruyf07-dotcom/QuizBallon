@@ -1,0 +1,131 @@
+/* ============================================================
+   QUIZBALLON V9.4.1
+   DUEL - ANTWOORDSUGGESTIES
+============================================================ */
+
+.duel-suggestion-box[hidden] {
+  display: none !important;
+}
+
+.duel-suggestion-box {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 720px;
+  margin: 12px auto 18px;
+  padding: 18px;
+  border: 2px solid #f1ce70;
+  border-radius: 20px;
+  background: #fff9e8;
+  box-shadow: 0 5px 0 rgba(207, 165, 63, 0.13);
+  animation: qb-suggestion-appear 180ms ease-out;
+}
+
+.duel-suggestion-title {
+  color: #80621e;
+  font-size: 15px;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.duel-suggestion-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.duel-suggestion-button {
+  appearance: none;
+  border: 2px solid #e8bd54;
+  border-radius: 13px;
+  padding: 12px 20px;
+  background: #ffffff;
+  color: #795615;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #e8bd54;
+  transition:
+    transform 120ms ease,
+    background 120ms ease,
+    box-shadow 120ms ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.duel-suggestion-button:hover {
+  background: #fff0b7;
+  transform: translateY(-2px);
+}
+
+.duel-suggestion-button:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+.duel-suggestion-button:focus-visible {
+  outline: 3px solid #5098ef;
+  outline-offset: 3px;
+}
+
+.duel-suggestion-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.answer-feedback.suggestion {
+  color: #99711c;
+  font-weight: 700;
+}
+
+@keyframes qb-suggestion-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-7px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Mobiele apparaten */
+
+@media (max-width: 600px) {
+  .duel-suggestion-box {
+    padding: 14px;
+    margin: 10px auto 15px;
+    border-radius: 16px;
+  }
+
+  .duel-suggestion-list {
+    gap: 8px;
+  }
+
+  .duel-suggestion-button {
+    flex: 1 1 100%;
+    padding: 12px 10px;
+    min-height: 44px;
+    font-size: 14px;
+  }
+
+  .duel-suggestion-title {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .duel-suggestion-box {
+    animation: none;
+  }
+
+  .duel-suggestion-button {
+    transition: none;
+  }
+}
