@@ -38378,7 +38378,6 @@
   // Het zijn nog geen daadwerkelijke percentages
   // op basis van antwoorden van spelers.
 
-  function eindZeldzaamheidV92(
   // ============================================================
   // V9.3 - ABSOLUTE MOEILIJKHEIDSSCORES
   // ============================================================
